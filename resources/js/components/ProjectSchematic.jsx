@@ -1,0 +1,73 @@
+export function ProjectSchematic({ variant, title }) {
+    const label = `Diagram arsitektur ${title}`;
+
+    if (variant === 'school-portal') {
+        return (
+            <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
+                <rect width="400" height="250" fill="var(--md-surface-container-low)" />
+                <rect x="28" y="28" width="344" height="194" rx="10" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-lowest)" />
+                <line x1="28" y1="62" x2="372" y2="62" stroke="var(--md-outline-variant)" />
+                <circle cx="48" cy="45" r="4.5" fill="var(--md-primary)" />
+                <rect x="64" y="40" width="84" height="10" rx="3" fill="var(--md-surface-container-high)" />
+                <rect x="48" y="80" width="136" height="122" rx="6" stroke="var(--md-primary)" strokeWidth="1.5" fill="var(--md-primary-container)" fillOpacity="0.45" />
+                <rect x="64" y="96" width="80" height="10" rx="3" fill="var(--md-primary)" />
+                <rect x="64" y="116" width="104" height="8" rx="3" fill="var(--md-on-primary-container)" fillOpacity="0.35" />
+                <rect x="64" y="132" width="90" height="8" rx="3" fill="var(--md-on-primary-container)" fillOpacity="0.35" />
+                <rect x="200" y="80" width="152" height="54" rx="6" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <rect x="200" y="148" width="152" height="54" rx="6" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <path d="M218 107h76M218 175h96" stroke="var(--md-primary)" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+        );
+    }
+
+    if (variant === 'monitoring-matrix') {
+        return (
+            <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
+                <rect width="400" height="250" fill="var(--md-surface-container-low)" />
+                <rect x="28" y="28" width="344" height="194" rx="10" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-lowest)" />
+                <path d="M56 178 122 142 186 154 256 98 334 78" stroke="var(--md-primary)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="56" cy="178" r="5" fill="var(--md-primary)" />
+                <circle cx="122" cy="142" r="5" fill="var(--md-primary)" />
+                <circle cx="186" cy="154" r="5" fill="var(--md-primary)" />
+                <circle cx="256" cy="98" r="5" fill="var(--md-primary)" />
+                <circle cx="334" cy="78" r="6" fill="var(--md-primary-container)" stroke="var(--md-primary)" strokeWidth="2" />
+                <line x1="48" y1="196" x2="352" y2="196" stroke="var(--md-outline-variant)" />
+                <line x1="48" y1="64" x2="48" y2="196" stroke="var(--md-outline-variant)" />
+            </svg>
+        );
+    }
+
+    if (variant === 'asset-ledger') {
+        return (
+            <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
+                <rect width="400" height="250" fill="var(--md-surface-container-low)" />
+                <rect x="34" y="34" width="332" height="182" rx="10" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-lowest)" />
+                <rect x="52" y="54" width="296" height="32" rx="5" fill="var(--md-primary-container)" />
+                <rect x="52" y="98" width="296" height="28" rx="5" stroke="var(--md-outline-variant)" />
+                <rect x="52" y="136" width="296" height="28" rx="5" stroke="var(--md-outline-variant)" />
+                <rect x="52" y="174" width="296" height="28" rx="5" stroke="var(--md-outline-variant)" />
+                <circle cx="72" cy="70" r="5" fill="var(--md-primary)" />
+                <line x1="90" y1="70" x2="195" y2="70" stroke="var(--md-on-primary-container)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="68" y1="112" x2="210" y2="112" stroke="var(--md-outline)" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="68" y1="150" x2="175" y2="150" stroke="var(--md-outline)" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="68" y1="188" x2="230" y2="188" stroke="var(--md-outline)" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+        );
+    }
+
+    return (
+        <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
+            <rect width="400" height="250" fill="var(--md-surface-container-low)" />
+            <rect x="145" y="72" width="110" height="106" rx="10" stroke="var(--md-primary)" strokeWidth="2" fill="var(--md-surface-container-lowest)" />
+            <rect x="168" y="95" width="64" height="60" rx="6" fill="var(--md-primary-container)" />
+            <circle cx="200" cy="125" r="11" fill="var(--md-primary)" />
+            <path d="M92 92h53M92 125h53M92 158h53M255 92h53M255 125h53M255 158h53" stroke="var(--md-outline)" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="76" cy="92" r="8" stroke="var(--md-primary)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+            <circle cx="76" cy="125" r="8" stroke="var(--md-primary)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+            <circle cx="76" cy="158" r="8" stroke="var(--md-primary)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+            <circle cx="324" cy="92" r="8" stroke="var(--md-outline)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+            <circle cx="324" cy="125" r="8" stroke="var(--md-primary)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+            <circle cx="324" cy="158" r="8" stroke="var(--md-outline)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+        </svg>
+    );
+}

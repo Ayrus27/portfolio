@@ -1,0 +1,19 @@
+<?php
+
+use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\CommentStreamController;
+use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\PortfolioController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/portfolio', [PortfolioController::class, 'index'])->name('api.portfolio.index');
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('api.contact.store');
+
+Route::get('/comments', [CommentController::class, 'index'])->name('api.comments.index');
+Route::post('/comments', [CommentController::class, 'store'])
+    ->middleware('throttle:comments')
+    ->name('api.comments.store');
+Route::get('/comments/stream', [CommentStreamController::class, 'stream'])->name('api.comments.stream');

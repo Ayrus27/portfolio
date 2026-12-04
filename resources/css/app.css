@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@source '../../resources/views/**/*.blade.php';
+@source '../../resources/js/**/*.{js,jsx}';
+
+@theme {
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+    --md-surface: #F7F6F2;
+    --md-surface-container-lowest: #FFFFFF;
+    --md-surface-container-low: #F1EFE9;
+    --md-surface-container: #EAE7DF;
+    --md-surface-container-high: #E1DDD3;
+    --md-on-surface: #171A19;
+    --md-on-surface-variant: #4C5350;
+    --md-outline: #69716E;
+    --md-outline-variant: #C9C5BA;
+    --md-primary: #0E6B64;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #D3EFEA;
+    --md-on-primary-container: #08403C;
+    --md-secondary: #3E5654;
+    --md-secondary-container: #DCE6E4;
+    --md-on-secondary-container: #1F302E;
+    --md-error: #B42318;
+    --md-on-error: #FFFFFF;
+    --md-error-container: #FEE4E2;
+    --md-on-error-container: #7A271A;
+    --md-scrim: rgba(23, 26, 25, 0.56);
+    --md-glass-surface: rgba(247, 246, 242, 0.86);
+    --md-shadow-overlay: 0 18px 42px -12px rgba(23, 26, 25, 0.16);
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+[data-theme="dark"] {
+    --md-surface: #101413;
+    --md-surface-container-lowest: #0B0E0D;
+    --md-surface-container-low: #161B1A;
+    --md-surface-container: #1C2221;
+    --md-surface-container-high: #252C2B;
+    --md-on-surface: #F1F3F2;
+    --md-on-surface-variant: #B4BDB9;
+    --md-outline: #7D8884;
+    --md-outline-variant: #2E3735;
+    --md-primary: #5BD3C7;
+    --md-on-primary: #072B28;
+    --md-primary-container: #13433F;
+    --md-on-primary-container: #C2F2EC;
+    --md-secondary: #A6BEBA;
+    --md-secondary-container: #263533;
+    --md-on-secondary-container: #D6E5E2;
+    --md-error: #F97066;
+    --md-on-error: #3D0A06;
+    --md-error-container: #55160C;
+    --md-on-error-container: #FEE4E2;
+    --md-scrim: rgba(7, 10, 9, 0.72);
+    --md-glass-surface: rgba(16, 20, 19, 0.86);
+    --md-shadow-overlay: 0 22px 48px -12px rgba(0, 0, 0, 0.55);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--md-surface);
+        color: var(--md-on-surface);
+        font-family: var(--font-sans);
+        overflow-x: clip;
+    }
+
+    body {
+        background-color: var(--md-surface);
+        color: var(--md-on-surface);
+        overflow-x: clip;
+        min-height: 100dvh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        color: var(--md-on-surface);
+    }
+
+    /* Restore pointer affordance cleared by Tailwind v4 preflight on interactive elements. */
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(> input[type="checkbox"], > input[type="radio"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="switch"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--md-primary);
+        outline-offset: 3px;
+    }
+
+    dialog::backdrop {
+        background-color: var(--md-scrim);
+    }
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: top 150ms ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.glass-nav {
+    background-color: var(--md-glass-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-display {
+    font-size: clamp(2rem, 4.2vw, 3.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+.section-heading {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
