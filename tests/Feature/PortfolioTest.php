@@ -38,15 +38,38 @@ class PortfolioTest extends TestCase
 
         $response->assertOk()
             ->assertJsonPath('brand', 'AyrusDev')
+            ->assertJsonPath('logo_url', '/images/ayrus-logo.png')
+            ->assertJsonPath('logo_mark_url', '/images/ayrus-mark.png')
             ->assertJsonPath('owner.name', 'Surya Subekti')
             ->assertJsonPath('owner.avatar_url', '/images/surya-profile.jpg')
+            ->assertJsonPath('owner.university_logo_url', '/images/logo-upb.jpg')
+            ->assertJsonCount(2, 'education')
+            ->assertJsonPath('education.0.institution', 'Universitas Putra Bangsa')
+            ->assertJsonPath('education.0.logo_url', '/images/logo-upb.jpg')
+            ->assertJsonPath('education.1.institution', 'SMK N 1 Gombong')
+            ->assertJsonPath('education.1.degree', 'Teknik Komputer dan Jaringan')
+            ->assertJsonPath('education.1.logo_url', '/images/logo-smkn1-gombong.jpg')
             ->assertJsonPath('stats.projects_count', 3)
-            ->assertJsonPath('stats.certificates_count', 0)
-            ->assertJsonPath('stats.achievements_count', 0)
+            ->assertJsonPath('stats.certificates_count', 4)
+            ->assertJsonPath('stats.achievements_count', 1)
             ->assertJsonCount(3, 'projects')
+            ->assertJsonCount(4, 'certificates')
+            ->assertJsonCount(1, 'achievements')
+            ->assertJsonPath('achievements.0.image_url', '/certificates/juara-favorit-capstone-upb-2025.png')
+            ->assertJsonPath('achievements.0.credential_url', '/certificates/juara-favorit-capstone-upb-2025.pdf')
+            ->assertJsonPath('certificates.2.credential_url', 'https://www.dicoding.com/certificates/53XEKD60VXRN')
             ->assertJsonMissing(['slug' => 'sistem-sarpras-upb']);
 
+        $this->assertFileExists(public_path('favicon.png'));
+        $this->assertFileExists(public_path('images/ayrus-logo.png'));
+        $this->assertFileExists(public_path('images/ayrus-mark.png'));
         $this->assertFileExists(public_path('images/surya-profile.jpg'));
+        $this->assertFileExists(public_path('images/logo-upb.jpg'));
+        $this->assertFileExists(public_path('images/logo-smkn1-gombong.jpg'));
+        $this->assertFileExists(public_path('certificates/wordpress-campus-connect-upb-2026.png'));
+        $this->assertFileExists(public_path('certificates/seminar-gcore-gemini-2026.jpg'));
+        $this->assertFileExists(public_path('certificates/dicoding-belajar-dasar-ai-2025.png'));
+        $this->assertFileExists(public_path('certificates/juara-favorit-capstone-upb-2025.png'));
     }
 
     public function test_contact_form_validates_and_persists_message_with_mail(): void

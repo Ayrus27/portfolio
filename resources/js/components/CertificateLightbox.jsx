@@ -70,8 +70,11 @@ export function CertificateLightbox({ certificate, onClose }) {
                         alt={`Sertifikat ${certificate.title}`}
                         width="800"
                         height="560"
-                        className="mt-6 w-full rounded-[var(--radius-md)] border object-contain"
-                        style={{ borderColor: 'var(--md-outline-variant)' }}
+                        className="mt-6 max-h-[60dvh] w-full rounded-[var(--radius-md)] border object-contain"
+                        style={{
+                            backgroundColor: 'var(--md-surface-container-low)',
+                            borderColor: 'var(--md-outline-variant)',
+                        }}
                     />
                 ) : (
                     <div
@@ -98,7 +101,11 @@ export function CertificateLightbox({ certificate, onClose }) {
                                 color: 'var(--md-on-primary)',
                             }}
                         >
-                            <span>Verifikasi Kredensial</span>
+                            <span>
+                                {certificate.credential_url.startsWith('http')
+                                    ? 'Verifikasi Kredensial'
+                                    : 'Buka Dokumen PDF'}
+                            </span>
                             <ExternalLinkIcon className="w-4 h-4" />
                         </a>
                     ) : (

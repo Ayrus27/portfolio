@@ -2,14 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Achievement;
+use App\Models\Certificate;
 use App\Models\Project;
 use Illuminate\Database\Seeder;
 
 class PortfolioSeeder extends Seeder
 {
     /**
-     * Seed initial verified projects defined in the PRD.
-     * Certificates, achievements, and comments remain empty until real entries exist.
+     * Seed verified projects, certificates, and achievements provided by the owner.
      */
     public function run(): void
     {
@@ -81,6 +82,67 @@ class PortfolioSeeder extends Seeder
             Project::query()->updateOrCreate(
                 ['slug' => $project['slug']],
                 $project,
+            );
+        }
+
+        $certificates = [
+            [
+                'title' => 'WordPress Campus Connect : Certificate of Participation',
+                'issuer' => 'WordPress Campus Connect, Universitas Putra Bangsa',
+                'issued_at' => '2026-11-28',
+                'credential_url' => '/certificates/wordpress-campus-connect-upb-2026.pdf',
+                'image_url' => '/certificates/wordpress-campus-connect-upb-2026.png',
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Seminar G-CORE II Vol-2 : Ekosistem Gemini untuk Produktivitas Akademik',
+                'issuer' => 'Google Student Ambassador & Komunitas IT UPB',
+                'issued_at' => '2026-10-31',
+                'credential_url' => '/certificates/seminar-gcore-gemini-2026.pdf',
+                'image_url' => '/certificates/seminar-gcore-gemini-2026.jpg',
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Belajar Dasar AI : Sertifikat Kompetensi Kelulusan',
+                'issuer' => 'Dicoding Indonesia (Google Cloud Partner)',
+                'issued_at' => '2025-10-22',
+                'credential_url' => 'https://www.dicoding.com/certificates/53XEKD60VXRN',
+                'image_url' => '/certificates/dicoding-belajar-dasar-ai-2025.png',
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Juara Favorit Kategori Software : Capstone Project UPB 2025',
+                'issuer' => 'Ilmu Komputer & Sains Data, Universitas Putra Bangsa',
+                'issued_at' => null,
+                'credential_url' => '/certificates/juara-favorit-capstone-upb-2025.pdf',
+                'image_url' => '/certificates/juara-favorit-capstone-upb-2025.png',
+                'sort_order' => 4,
+            ],
+        ];
+
+        foreach ($certificates as $certificate) {
+            Certificate::query()->updateOrCreate(
+                ['title' => $certificate['title']],
+                $certificate,
+            );
+        }
+
+        $achievements = [
+            [
+                'title' => 'Juara Favorit Kategori Software : Capstone Project UPB',
+                'organizer' => 'Program Studi Ilmu Komputer & Sains Data, Universitas Putra Bangsa',
+                'year' => '2025',
+                'description' => 'Meraih predikat Juara Favorit Kategori Software dalam rangka Capstone Project Universitas Putra Bangsa Tahun 2025.',
+                'credential_url' => '/certificates/juara-favorit-capstone-upb-2025.pdf',
+                'image_url' => '/certificates/juara-favorit-capstone-upb-2025.png',
+                'sort_order' => 1,
+            ],
+        ];
+
+        foreach ($achievements as $achievement) {
+            Achievement::query()->updateOrCreate(
+                ['title' => $achievement['title']],
+                $achievement,
             );
         }
     }

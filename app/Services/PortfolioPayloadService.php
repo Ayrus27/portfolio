@@ -64,6 +64,8 @@ class PortfolioPayloadService
                 'organizer' => $achievement->organizer,
                 'year' => $achievement->year,
                 'description' => $achievement->description,
+                'credential_url' => $achievement->credential_url,
+                'image_url' => $achievement->image_url,
             ])
             ->values()
             ->all();
@@ -84,6 +86,8 @@ class PortfolioPayloadService
 
         return [
             'brand' => config('ayrusdev.brand'),
+            'logo_url' => config('ayrusdev.logo_url'),
+            'logo_mark_url' => config('ayrusdev.logo_mark_url'),
             'owner' => config('ayrusdev.owner'),
             'social' => config('ayrusdev.social'),
             'spotify' => config('ayrusdev.spotify'),

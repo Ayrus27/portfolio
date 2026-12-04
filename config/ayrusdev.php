@@ -2,6 +2,8 @@
 
 return [
     'brand' => 'AyrusDev',
+    'logo_url' => '/images/ayrus-logo.png',
+    'logo_mark_url' => '/images/ayrus-mark.png',
     'owner' => [
         'name' => 'Surya Subekti',
         'initials' => 'SS',
@@ -11,6 +13,7 @@ return [
         'tagline' => 'Merancang aplikasi web full-stack, arsitektur sistem terstruktur, integrasi IoT, dan antarmuka 3D interaktif yang bersih dan terukur.',
         'bio' => 'Mahasiswa S1 Ilmu Komputer di Universitas Putra Bangsa yang berfokus pada pengembangan aplikasi web berbasis Laravel dan React, perancangan basis data relasional, eksplorasi antarmuka 3D dengan Three.js, serta integrasi perangkat keras IoT berbasis ESP32.',
         'avatar_url' => env('AYRUSDEV_AVATAR_URL', '/images/surya-profile.jpg'),
+        'university_logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
         'location' => 'Indonesia',
     ],
 
@@ -53,8 +56,16 @@ return [
             'short_code' => 'UPB',
             'degree' => 'S1 Ilmu Komputer',
             'period' => 'Mahasiswa Aktif',
-            'logo_url' => env('AYRUSDEV_UPB_LOGO_URL'),
+            'logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
             'summary' => 'Mempelajari rekayasa perangkat lunak, struktur data, sistem informasi, jaringan komputer, dan pengembangan web modern.',
+        ],
+        [
+            'institution' => 'SMK N 1 Gombong',
+            'short_code' => 'SMK',
+            'degree' => 'Teknik Komputer dan Jaringan',
+            'period' => 'Pendidikan Menengah Kejuruan',
+            'logo_url' => env('AYRUSDEV_SMK_LOGO_URL', '/images/logo-smkn1-gombong.jpg'),
+            'summary' => 'Mempelajari administrasi jaringan komputer, instalasi perangkat keras, konfigurasi server, dan dasar pemrograman.',
         ],
     ],
 

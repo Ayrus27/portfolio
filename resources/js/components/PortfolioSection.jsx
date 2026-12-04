@@ -301,31 +301,54 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                             </div>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             {certificates.map((cert) => (
                                 <article
                                     key={cert.id}
-                                    className="flex flex-col justify-between rounded-[var(--radius-md)] border p-6"
+                                    className="flex flex-col overflow-hidden rounded-[var(--radius-md)] border"
                                     style={{
                                         backgroundColor: 'var(--md-surface-container-lowest)',
                                         borderColor: 'var(--md-outline-variant)',
                                     }}
                                 >
-                                    <div>
-                                        <p className="font-mono text-xs" style={{ color: 'var(--md-primary)' }}>
-                                            {cert.issuer} {cert.issued_at ? `· ${cert.issued_at}` : ''}
-                                        </p>
-                                        <h3 className="mt-2 font-display text-lg font-bold">{cert.title}</h3>
-                                    </div>
-                                    <div className="mt-5">
-                                        <button
-                                            type="button"
-                                            onClick={() => setSelectedCertificate(cert)}
-                                            className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
-                                            style={{ borderColor: 'var(--md-outline)' }}
+                                    {cert.image_url && (
+                                        <div
+                                            className="aspect-[16/11] w-full overflow-hidden border-b p-2"
+                                            style={{
+                                                backgroundColor: 'var(--md-surface-container-low)',
+                                                borderColor: 'var(--md-outline-variant)',
+                                            }}
                                         >
-                                            Lihat Sertifikat
-                                        </button>
+                                            <img
+                                                src={cert.image_url}
+                                                alt={`Pratinjau ${cert.title}`}
+                                                width="640"
+                                                height="440"
+                                                loading="lazy"
+                                                className="h-full w-full rounded-[var(--radius-xs)] object-contain"
+                                            />
+                                        </div>
+                                    )}
+
+                                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                                        <div>
+                                            <p className="font-mono text-xs" style={{ color: 'var(--md-primary)' }}>
+                                                {cert.issuer} {cert.issued_at ? `· ${cert.issued_at}` : ''}
+                                            </p>
+                                            <h3 className="mt-2 font-display text-lg font-bold leading-snug">
+                                                {cert.title}
+                                            </h3>
+                                        </div>
+                                        <div className="mt-5 pt-4 border-t" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedCertificate(cert)}
+                                                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
+                                                style={{ borderColor: 'var(--md-outline)' }}
+                                            >
+                                                Lihat Sertifikat
+                                            </button>
+                                        </div>
                                     </div>
                                 </article>
                             ))}
@@ -369,36 +392,74 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                             </div>
                         </div>
                     ) : (
-                        <ul
-                            className="divide-y rounded-[var(--radius-lg)] border"
-                            style={{
-                                backgroundColor: 'var(--md-surface-container-lowest)',
-                                borderColor: 'var(--md-outline-variant)',
-                            }}
-                        >
+                        <div className="grid grid-cols-1 gap-6">
                             {achievements.map((item) => (
-                                <li
+                                <article
                                     key={item.id}
-                                    className="flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between"
-                                    style={{ borderColor: 'var(--md-outline-variant)' }}
+                                    className="grid grid-cols-1 overflow-hidden rounded-[var(--radius-lg)] border md:grid-cols-12"
+                                    style={{
+                                        backgroundColor: 'var(--md-surface-container-lowest)',
+                                        borderColor: 'var(--md-outline-variant)',
+                                    }}
                                 >
-                                    <div>
-                                        <h3 className="font-display text-lg font-bold">{item.title}</h3>
-                                        <p className="text-sm font-medium" style={{ color: 'var(--md-primary)' }}>
-                                            {item.organizer}
-                                        </p>
-                                        {item.description && (
-                                            <p className="mt-1.5 text-sm" style={{ color: 'var(--md-on-surface-variant)' }}>
-                                                {item.description}
+                                    {item.image_url && (
+                                        <div
+                                            className="aspect-[16/11] w-full overflow-hidden border-b p-3 md:col-span-5 md:border-b-0 md:border-r"
+                                            style={{
+                                                backgroundColor: 'var(--md-surface-container-low)',
+                                                borderColor: 'var(--md-outline-variant)',
+                                            }}
+                                        >
+                                            <img
+                                                src={item.image_url}
+                                                alt={`Sertifikat ${item.title}`}
+                                                width="640"
+                                                height="440"
+                                                loading="lazy"
+                                                className="h-full w-full rounded-[var(--radius-xs)] object-contain"
+                                            />
+                                        </div>
+                                    )}
+
+                                    <div className={`flex flex-col justify-between p-6 ${item.image_url ? 'md:col-span-7' : 'md:col-span-12'}`}>
+                                        <div>
+                                            <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
+                                                {item.organizer} · {item.year}
                                             </p>
+                                            <h3 className="mt-2 font-display text-xl font-bold leading-snug">
+                                                {item.title}
+                                            </h3>
+                                            {item.description && (
+                                                <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--md-on-surface-variant)' }}>
+                                                    {item.description}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        {(item.image_url || item.credential_url) && (
+                                            <div className="mt-5 pt-4 border-t" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setSelectedCertificate({
+                                                            title: item.title,
+                                                            issuer: item.organizer,
+                                                            issued_at: item.year,
+                                                            image_url: item.image_url,
+                                                            credential_url: item.credential_url,
+                                                        })
+                                                    }
+                                                    className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
+                                                    style={{ borderColor: 'var(--md-outline)' }}
+                                                >
+                                                    Lihat Sertifikat
+                                                </button>
+                                            </div>
                                         )}
                                     </div>
-                                    <span className="font-mono text-xs font-medium" style={{ color: 'var(--md-on-surface-variant)' }}>
-                                        {item.year}
-                                    </span>
-                                </li>
+                                </article>
                             ))}
-                        </ul>
+                        </div>
                     )}
                 </div>
 

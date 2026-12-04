@@ -1,6 +1,8 @@
+import { useTheme } from '../context/ThemeContext';
 import { ArrowUpIcon } from './Icons';
 
 export function Footer({ owner, social }) {
+    const { theme } = useTheme();
     const scrollToTop = () => {
         window.scrollTo({ top: 0 });
     };
@@ -15,8 +17,23 @@ export function Footer({ owner, social }) {
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col gap-8 border-b pb-8 md:flex-row md:items-center md:justify-between" style={{ borderColor: 'var(--md-outline-variant)' }}>
                     <div className="max-w-md">
-                        <p className="font-display text-lg font-bold">AyrusDev.</p>
-                        <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--md-on-surface-variant)' }}>
+                        <span
+                            className="inline-flex items-center rounded-[var(--radius-sm)]"
+                            style={{
+                                backgroundColor: theme === 'dark' ? 'transparent' : '#141918',
+                                padding: theme === 'dark' ? '0' : '6px 12px',
+                            }}
+                        >
+                            <img
+                                src="/images/ayrus-logo.png"
+                                alt="Logo AyrusDev"
+                                width="114"
+                                height="32"
+                                loading="lazy"
+                                className="h-8 w-auto"
+                            />
+                        </span>
+                        <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--md-on-surface-variant)' }}>
                             Portofolio personal {owner.name}, {owner.program} {owner.university}.
                         </p>
                     </div>

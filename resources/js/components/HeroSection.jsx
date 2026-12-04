@@ -15,7 +15,7 @@ const HERO_ROLES = [
 function CanvasLoadingFallback() {
     return (
         <div
-            className="mx-auto flex h-[398px] w-full max-w-2xl items-center justify-center sm:h-[458px] lg:h-[488px]"
+            className="mx-auto flex h-[350px] w-full max-w-2xl items-center justify-center sm:h-[410px] lg:h-[440px]"
             style={{ color: 'var(--md-on-surface-variant)' }}
         >
             <span className="font-mono text-xs">Memuat kartu 3D...</span>
@@ -49,13 +49,12 @@ export function HeroSection({ owner, social }) {
     const github = social?.github;
     const prefersReducedMotion = useReducedMotionPreference();
 
-    const [isPaused, setIsPaused] = useState(false);
     const [roleIndex, setRoleIndex] = useState(0);
     const [charCount, setCharCount] = useState(HERO_ROLES[0].length);
     const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
-        if (prefersReducedMotion || isPaused) {
+        if (prefersReducedMotion) {
             return undefined;
         }
 
@@ -82,13 +81,11 @@ export function HeroSection({ owner, social }) {
         }, delay);
 
         return () => clearTimeout(timer);
-    }, [charCount, isDeleting, isPaused, prefersReducedMotion, roleIndex]);
+    }, [charCount, isDeleting, prefersReducedMotion, roleIndex]);
 
     const displayedRole = prefersReducedMotion
         ? HERO_ROLES.join(' · ')
-        : isPaused
-            ? HERO_ROLES[roleIndex]
-            : HERO_ROLES[roleIndex].slice(0, charCount);
+        : HERO_ROLES[roleIndex].slice(0, charCount);
 
     return (
         <section
@@ -119,37 +116,20 @@ export function HeroSection({ owner, social }) {
                             </span>
                         </h1>
 
-                        <div className="mt-4 flex min-h-11 flex-wrap items-center justify-center gap-2">
-                            <p
-                                className="min-h-[1.75rem] font-sans text-base font-medium sm:text-lg"
-                                style={{ color: 'var(--md-on-surface-variant)' }}
-                                aria-live="off"
-                            >
-                                {displayedRole || '\u00A0'}
-                                {!prefersReducedMotion && !isPaused && (
-                                    <span
-                                        className="ml-0.5 inline-block h-4 w-0.5 align-middle"
-                                        style={{ backgroundColor: 'var(--md-primary)' }}
-                                        aria-hidden="true"
-                                    />
-                                )}
-                            </p>
-
+                        <p
+                            className="mt-4 min-h-[1.75rem] font-sans text-base font-medium sm:text-lg"
+                            style={{ color: 'var(--md-on-surface-variant)' }}
+                            aria-live="off"
+                        >
+                            {displayedRole || '\u00A0'}
                             {!prefersReducedMotion && (
-                                <button
-                                    type="button"
-                                    onClick={() => setIsPaused((prev) => !prev)}
-                                    aria-pressed={isPaused}
-                                    className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] border px-3 font-mono text-xs font-medium transition-colors hover:bg-[var(--md-surface-container)]"
-                                    style={{
-                                        borderColor: 'var(--md-outline-variant)',
-                                        color: 'var(--md-on-surface-variant)',
-                                    }}
-                                >
-                                    {isPaused ? 'Putar teks' : 'Jeda teks'}
-                                </button>
+                                <span
+                                    className="ml-0.5 inline-block h-4 w-0.5 align-middle"
+                                    style={{ backgroundColor: 'var(--md-primary)' }}
+                                    aria-hidden="true"
+                                />
                             )}
-                        </div>
+                        </p>
                     </motion.div>
                 </div>
 

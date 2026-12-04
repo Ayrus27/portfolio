@@ -6,7 +6,7 @@
     <title>{{ config('ayrusdev.seo.title') }}</title>
     <meta name="description" content="{{ config('ayrusdev.seo.description') }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <meta property="og:title" content="{{ config('ayrusdev.seo.title') }}">
     <meta property="og:description" content="{{ config('ayrusdev.seo.description') }}">
     <meta property="og:type" content="website">

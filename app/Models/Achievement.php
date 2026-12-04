@@ -12,6 +12,8 @@ class Achievement extends Model
         'organizer',
         'year',
         'description',
+        'credential_url',
+        'image_url',
         'sort_order',
     ];
 

@@ -92,20 +92,20 @@ export function Header() {
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
                     <a
                         href="#home"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-1 font-display text-lg font-bold tracking-tight"
-                        style={{ color: 'var(--md-on-surface)' }}
+                        aria-label="AyrusDev Beranda"
+                        className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] transition-opacity hover:opacity-90"
+                        style={{
+                            backgroundColor: theme === 'dark' ? 'transparent' : '#141918',
+                            padding: theme === 'dark' ? '4px 6px' : '6px 12px',
+                        }}
                     >
-                        <span
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-xs)] font-mono text-xs font-medium"
-                            style={{
-                                backgroundColor: 'var(--md-primary)',
-                                color: 'var(--md-on-primary)',
-                            }}
-                            aria-hidden="true"
-                        >
-                            A
-                        </span>
-                        <span>AyrusDev.</span>
+                        <img
+                            src="/images/ayrus-logo.png"
+                            alt="Logo AyrusDev"
+                            width="114"
+                            height="32"
+                            className="h-7 w-auto sm:h-8"
+                        />
                     </a>
 
                     <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1">
@@ -202,7 +202,21 @@ export function Header() {
                     >
                         <div>
                             <div className="flex items-center justify-between pb-6 border-b" style={{ borderColor: 'var(--md-outline-variant)' }}>
-                                <span className="font-display text-lg font-bold">AyrusDev.</span>
+                                <span
+                                    className="inline-flex items-center rounded-[var(--radius-sm)]"
+                                    style={{
+                                        backgroundColor: theme === 'dark' ? 'transparent' : '#141918',
+                                        padding: theme === 'dark' ? '2px 4px' : '6px 10px',
+                                    }}
+                                >
+                                    <img
+                                        src="/images/ayrus-logo.png"
+                                        alt="Logo AyrusDev"
+                                        width="107"
+                                        height="30"
+                                        className="h-7 w-auto"
+                                    />
+                                </span>
                                 <button
                                     ref={mobileCloseRef}
                                     type="button"

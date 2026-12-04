@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 const CARD_WIDTH = 2.15;
@@ -72,7 +72,7 @@ function drawCoverImageTopBiased(ctx, img, dx, dy, dw, dh) {
     ctx.drawImage(img, sx, sy, sWidth, sHeight, dx, dy, dw, dh);
 }
 
-function paintFrontCard(ctx, canvas, owner, portraitImg) {
+function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
     const w = canvas.width;
     const h = canvas.height;
     const nameUpper = (owner?.name || 'Surya Subekti').toUpperCase();
@@ -115,13 +115,23 @@ function paintFrontCard(ctx, canvas, owner, portraitImg) {
     ctx.textAlign = 'center';
     ctx.fillText('FULL-STACK', 190, 155);
 
+    const hasUniversityLogo = Boolean(universityLogoImg && universityLogoImg.complete && universityLogoImg.naturalWidth > 0);
+    const metaRightX = hasUniversityLogo ? w - 168 : w - 84;
+
+    if (hasUniversityLogo) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.drawImage(universityLogoImg, w - 154, 118, 70, 70);
+        ctx.restore();
+    }
+
     ctx.textAlign = 'right';
     ctx.fillStyle = '#171A19';
     ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('UPB', w - 84, 143);
+    ctx.fillText('UPB', metaRightX, 143);
     ctx.fillStyle = '#4C5350';
     ctx.font = '500 18px "IBM Plex Mono", monospace';
-    ctx.fillText(universityUpper, w - 84, 170);
+    ctx.fillText(universityUpper, metaRightX, 170);
 
     // Hero DEVELOPER header.
     ctx.textAlign = 'left';
@@ -229,7 +239,7 @@ function paintFrontCard(ctx, canvas, owner, portraitImg) {
     ctx.fillText('AYRUSDEV.MY.ID', w - 84, h - 80);
 }
 
-function paintBackCard(ctx, canvas, owner) {
+function paintBackCard(ctx, canvas, owner, brandLogoImg) {
     const w = canvas.width;
     const h = canvas.height;
 
@@ -246,26 +256,37 @@ function paintBackCard(ctx, canvas, owner) {
     drawRoundedRectPath(ctx, w / 2 - 74, 62, 148, 30, 15);
     ctx.fill();
 
-    // Monogram mark.
-    ctx.fillStyle = '#0E6B64';
-    drawRoundedRectPath(ctx, 96, 160, 112, 112, 22);
-    ctx.fill();
+    if (brandLogoImg && brandLogoImg.complete && brandLogoImg.naturalWidth > 0) {
+        const logoH = 116;
+        const logoW = Math.round(logoH * (brandLogoImg.naturalWidth / Math.max(1, brandLogoImg.naturalHeight)));
+        ctx.drawImage(brandLogoImg, 96, 150, logoW, logoH);
+        ctx.fillStyle = '#5BD3C7';
+        ctx.font = '500 22px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('ENGINEERING CREDENTIAL', 96, 300);
+    } else {
+        // Fallback monogram mark before logo finishes loading.
+        ctx.fillStyle = '#0E6B64';
+        drawRoundedRectPath(ctx, 96, 160, 112, 112, 22);
+        ctx.fill();
 
-    ctx.fillStyle = '#F7F6F2';
-    ctx.font = '800 60px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('A', 152, 218);
+        ctx.fillStyle = '#F7F6F2';
+        ctx.font = '800 60px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('A', 152, 218);
 
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#F1F3F2';
-    ctx.font = '800 62px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('AyrusDev.', 236, 212);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#F1F3F2';
+        ctx.font = '800 62px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('AyrusDev.', 236, 212);
 
-    ctx.fillStyle = '#5BD3C7';
-    ctx.font = '500 26px "IBM Plex Mono", monospace';
-    ctx.fillText('ENGINEERING CREDENTIAL', 236, 256);
+        ctx.fillStyle = '#5BD3C7';
+        ctx.font = '500 26px "IBM Plex Mono", monospace';
+        ctx.fillText('ENGINEERING CREDENTIAL', 236, 256);
+    }
 
     ctx.strokeStyle = '#2E3735';
     ctx.lineWidth = 3;
@@ -347,10 +368,8 @@ function createLanyardTexture(maxAnisotropy) {
 }
 
 function StaticIdCardFallback({ owner }) {
-    const [flipped, setFlipped] = useState(false);
     const ownerName = owner?.name || 'Surya Subekti';
     const ownerProgram = owner?.program || 'S1 Ilmu Komputer';
-    const ownerUniversity = owner?.university || 'Universitas Putra Bangsa';
 
     return (
         <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-between pb-2">
@@ -359,86 +378,54 @@ function StaticIdCardFallback({ owner }) {
             <div
                 className="w-full max-w-[280px] overflow-hidden rounded-[var(--radius-md)] border"
                 style={{
-                    backgroundColor: flipped ? '#141918' : '#F6F5F0',
-                    color: flipped ? '#F1F3F2' : '#171A19',
+                    backgroundColor: '#F6F5F0',
+                    color: '#171A19',
                     borderColor: 'var(--md-outline-variant)',
                     boxShadow: 'var(--md-shadow-overlay)',
                 }}
             >
-                {flipped ? (
-                    <div className="space-y-4 p-5">
-                        <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: '#2E3735' }}>
-                            <span className="font-display text-lg font-bold text-white">AyrusDev.</span>
-                            <span className="font-mono text-xs" style={{ color: '#5BD3C7' }}>ID-2026</span>
-                        </div>
-                        <div className="space-y-2.5 text-sm">
-                            <div>
-                                <p className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>PEMILIK</p>
-                                <p className="font-semibold text-white">{ownerName}</p>
-                            </div>
-                            <div>
-                                <p className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>PROGRAM STUDI</p>
-                                <p className="font-semibold text-white">{ownerProgram}</p>
-                            </div>
-                            <div>
-                                <p className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>UNIVERSITAS</p>
-                                <p className="font-semibold text-white">{ownerUniversity}</p>
-                            </div>
-                            <div>
-                                <p className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>GITHUB</p>
-                                <p className="font-semibold text-white">@Ayrus27</p>
-                            </div>
-                        </div>
-                    </div>
-                ) : (
-                    <div>
-                        <div className="p-4">
-                            <div className="flex items-center justify-between text-[11px] font-mono">
-                                <span className="rounded px-2 py-0.5 font-semibold text-white" style={{ backgroundColor: '#0E6B64' }}>
-                                    FULL-STACK
-                                </span>
-                                <span style={{ color: '#4C5350' }}>UPB</span>
-                            </div>
-                            <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171A19]">
-                                DEVELOPER
-                            </p>
-                            <div className="relative mt-2 aspect-[4/4.4] overflow-hidden rounded-[var(--radius-sm)] border" style={{ borderColor: '#C9C5BA' }}>
+                <div>
+                    <div className="p-4">
+                        <div className="flex items-center justify-between text-[11px] font-mono">
+                            <span className="rounded px-2 py-0.5 font-semibold text-white" style={{ backgroundColor: '#0E6B64' }}>
+                                FULL-STACK
+                            </span>
+                            <span className="inline-flex items-center gap-1.5" style={{ color: '#4C5350' }}>
+                                <span>UPB</span>
                                 <img
-                                    src={owner?.avatar_url || '/images/surya-profile.jpg'}
-                                    alt={`Foto identitas ${ownerName}`}
-                                    width="240"
-                                    height="264"
-                                    className="h-full w-full object-cover object-top"
+                                    src={owner?.university_logo_url || '/images/logo-upb.jpg'}
+                                    alt="Logo Universitas Putra Bangsa"
+                                    width="20"
+                                    height="20"
+                                    className="h-5 w-5 object-contain mix-blend-multiply"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 bg-[#141918] px-3 py-2 text-white">
-                                    <p className="font-display text-sm font-bold">{ownerName.toUpperCase()}</p>
-                                    <p className="font-mono text-[10px]" style={{ color: '#5BD3C7' }}>
-                                        {ownerProgram.toUpperCase()}
-                                    </p>
-                                </div>
+                            </span>
+                        </div>
+                        <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171A19]">
+                            DEVELOPER
+                        </p>
+                        <div className="relative mt-2 aspect-[4/4.4] overflow-hidden rounded-[var(--radius-sm)] border" style={{ borderColor: '#C9C5BA' }}>
+                            <img
+                                src={owner?.avatar_url || '/images/surya-profile.jpg'}
+                                alt={`Foto identitas ${ownerName}`}
+                                width="240"
+                                height="264"
+                                className="h-full w-full object-cover object-top"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-[#141918] px-3 py-2 text-white">
+                                <p className="font-display text-sm font-bold">{ownerName.toUpperCase()}</p>
+                                <p className="font-mono text-[10px]" style={{ color: '#5BD3C7' }}>
+                                    {ownerProgram.toUpperCase()}
+                                </p>
                             </div>
                         </div>
-                        <div className="flex items-center justify-between bg-[#141918] px-4 py-3 text-white">
-                            <span className="font-display text-xs font-bold">PORTFOLIO</span>
-                            <span className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>AYRUSDEV</span>
-                        </div>
                     </div>
-                )}
+                    <div className="flex items-center justify-between bg-[#141918] px-4 py-3 text-white">
+                        <span className="font-display text-xs font-bold">PORTFOLIO</span>
+                        <span className="font-mono text-[11px]" style={{ color: '#5BD3C7' }}>AYRUSDEV</span>
+                    </div>
+                </div>
             </div>
-
-            <button
-                type="button"
-                onClick={() => setFlipped((prev) => !prev)}
-                aria-pressed={flipped}
-                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
-                style={{
-                    backgroundColor: 'var(--md-surface-container-lowest)',
-                    borderColor: 'var(--md-outline)',
-                    color: 'var(--md-on-surface)',
-                }}
-            >
-                {flipped ? 'Lihat Depan Kartu' : 'Balik Kartu'}
-            </button>
         </div>
     );
 }
@@ -447,7 +434,6 @@ export default function HeroCanvas3D({ theme, owner }) {
     const containerRef = useRef(null);
     const controlsRef = useRef(null);
     const [fallbackMode, setFallbackMode] = useState(false);
-    const [isFlipped, setIsFlipped] = useState(false);
 
     useEffect(() => {
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -512,33 +498,53 @@ export default function HeroCanvas3D({ theme, owner }) {
         frontCanvas.width = 1024;
         frontCanvas.height = 1536;
         const frontCtx = frontCanvas.getContext('2d');
-        paintFrontCard(frontCtx, frontCanvas, owner, null);
+        paintFrontCard(frontCtx, frontCanvas, owner, null, null);
 
         const frontTexture = new THREE.CanvasTexture(frontCanvas);
         frontTexture.colorSpace = THREE.SRGBColorSpace;
         frontTexture.anisotropy = maxAnisotropy;
 
         let portraitImg = null;
+        let universityLogoImg = null;
+
+        const repaintFrontCard = () => {
+            paintFrontCard(frontCtx, frontCanvas, owner, portraitImg, universityLogoImg);
+            frontTexture.needsUpdate = true;
+            controlsRef.current?.wake();
+        };
+
         if (owner?.avatar_url) {
             portraitImg = new Image();
             portraitImg.crossOrigin = 'anonymous';
-            portraitImg.onload = () => {
-                paintFrontCard(frontCtx, frontCanvas, owner, portraitImg);
-                frontTexture.needsUpdate = true;
-                controlsRef.current?.wake();
-            };
+            portraitImg.onload = repaintFrontCard;
             portraitImg.src = owner.avatar_url;
+        }
+
+        if (owner?.university_logo_url) {
+            universityLogoImg = new Image();
+            universityLogoImg.crossOrigin = 'anonymous';
+            universityLogoImg.onload = repaintFrontCard;
+            universityLogoImg.src = owner.university_logo_url;
         }
 
         const backCanvas = document.createElement('canvas');
         backCanvas.width = 1024;
         backCanvas.height = 1536;
         const backCtx = backCanvas.getContext('2d');
-        paintBackCard(backCtx, backCanvas, owner);
+        paintBackCard(backCtx, backCanvas, owner, null);
 
         const backTexture = new THREE.CanvasTexture(backCanvas);
         backTexture.colorSpace = THREE.SRGBColorSpace;
         backTexture.anisotropy = maxAnisotropy;
+
+        const brandLogoImg = new Image();
+        brandLogoImg.crossOrigin = 'anonymous';
+        brandLogoImg.onload = () => {
+            paintBackCard(backCtx, backCanvas, owner, brandLogoImg);
+            backTexture.needsUpdate = true;
+            controlsRef.current?.wake();
+        };
+        brandLogoImg.src = '/images/ayrus-logo.png';
 
         const lanyardTexture = createLanyardTexture(maxAnisotropy);
 
@@ -689,6 +695,9 @@ export default function HeroCanvas3D({ theme, owner }) {
 
         let isDragging = false;
         let activePointerId = null;
+        let downX = 0;
+        let downY = 0;
+        let downAt = 0;
         let isHovered = false;
         let isSleeping = false;
         let inViewport = true;
@@ -717,19 +726,6 @@ export default function HeroCanvas3D({ theme, owner }) {
 
         controlsRef.current = {
             wake: wakePhysics,
-            swing: () => {
-                const dir = cardPos.x >= 0 ? -1 : 1;
-                cardVel.x += dir * 3.8;
-                cardVel.y += 1.1;
-                velRotY += dir * 4.5;
-                wakePhysics();
-            },
-            toggleFlip: () => {
-                targetFlipY = targetFlipY === 0 ? Math.PI : 0;
-                setIsFlipped(targetFlipY !== 0);
-                velRotY += (targetFlipY === 0 ? -1 : 1) * 1.2;
-                wakePhysics();
-            },
         };
 
         const onPointerDown = (event) => {
@@ -743,6 +739,9 @@ export default function HeroCanvas3D({ theme, owner }) {
             event.preventDefault();
             isDragging = true;
             activePointerId = event.pointerId;
+            downX = event.clientX;
+            downY = event.clientY;
+            downAt = performance.now();
             renderer.domElement.style.cursor = 'grabbing';
 
             try {
@@ -789,6 +788,13 @@ export default function HeroCanvas3D({ theme, owner }) {
             if (!isDragging || event.pointerId !== activePointerId) {
                 return;
             }
+            const moved = Math.hypot(event.clientX - downX, event.clientY - downY);
+            const elapsed = performance.now() - downAt;
+            if (moved < 6 && elapsed < 260) {
+                targetFlipY = targetFlipY === 0 ? Math.PI : 0;
+                velRotY += (targetFlipY === 0 ? -1 : 1) * 1.2;
+            }
+
             isDragging = false;
             activePointerId = null;
             renderer.domElement.style.cursor = isHovered ? 'grab' : 'default';
@@ -1045,14 +1051,6 @@ export default function HeroCanvas3D({ theme, owner }) {
         };
     }, [theme, owner]);
 
-    const handleSwing = useCallback(() => {
-        controlsRef.current?.swing();
-    }, []);
-
-    const handleFlip = useCallback(() => {
-        controlsRef.current?.toggleFlip();
-    }, []);
-
     if (fallbackMode) {
         return <StaticIdCardFallback owner={owner} />;
     }
@@ -1064,36 +1062,8 @@ export default function HeroCanvas3D({ theme, owner }) {
                 style={{ touchAction: 'pan-y' }}
                 className="h-[350px] w-full sm:h-[410px] lg:h-[440px]"
                 role="img"
-                aria-label={`Kartu identitas pengembang 3D interaktif milik ${owner?.name || 'Surya Subekti'} yang tergantung pada tali lanyard dan dapat ditarik atau dibalik`}
+                aria-label={`Kartu identitas pengembang 3D interaktif milik ${owner?.name || 'Surya Subekti'} yang tergantung pada tali lanyard dan dapat ditarik atau diklik`}
             />
-
-            <div className="mt-1 flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                    type="button"
-                    onClick={handleSwing}
-                    className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-xs font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-95"
-                    style={{
-                        backgroundColor: 'var(--md-surface-container-low)',
-                        borderColor: 'var(--md-outline-variant)',
-                        color: 'var(--md-on-surface)',
-                    }}
-                >
-                    Ayunkan Kartu
-                </button>
-                <button
-                    type="button"
-                    onClick={handleFlip}
-                    aria-pressed={isFlipped}
-                    className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-xs font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-95"
-                    style={{
-                        borderColor: 'var(--md-outline-variant)',
-                        backgroundColor: isFlipped ? 'var(--md-primary-container)' : 'var(--md-surface-container-low)',
-                        color: isFlipped ? 'var(--md-on-primary-container)' : 'var(--md-on-surface)',
-                    }}
-                >
-                    {isFlipped ? 'Sisi Depan' : 'Balik Kartu'}
-                </button>
-            </div>
         </div>
     );
 }

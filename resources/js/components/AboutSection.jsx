@@ -133,9 +133,9 @@ export function AboutSection({ owner, education, experience, stats }) {
                                                 alt={`Logo ${item.institution}`}
                                                 width="48"
                                                 height="48"
-                                                className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] object-contain border p-1"
+                                                className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] object-contain border p-1.5"
                                                 style={{
-                                                    backgroundColor: 'var(--md-surface-container-lowest)',
+                                                    backgroundColor: '#FFFFFF',
                                                     borderColor: 'var(--md-outline-variant)',
                                                 }}
                                             />
