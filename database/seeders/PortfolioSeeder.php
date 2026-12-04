@@ -56,26 +56,6 @@ class PortfolioSeeder extends Seeder
                 'sort_order' => 2,
             ],
             [
-                'slug' => 'sistem-sarpras-upb',
-                'title' => 'Sistem Sarpras UPB',
-                'category' => 'Sistem Inventaris Kampus',
-                'summary' => 'Sistem pengelolaan sarana dan prasarana Universitas Putra Bangsa untuk pendataan aset, peminjaman ruang, dan pelaporan kondisi.',
-                'description' => 'Aplikasi internal manajemen sarana dan prasarana yang mempermudah pencatatan inventaris kampus, pengajuan peminjaman fasilitas, serta pelacakan status pemeliharaan aset di lingkungan Universitas Putra Bangsa.',
-                'features' => [
-                    'Katalog inventaris barang dan ruangan dengan status ketersediaan',
-                    'Alur pengajuan serta persetujuan peminjaman sarana dan prasarana',
-                    'Pelaporan kerusakan aset dan riwayat tindak lanjut perbaikan',
-                ],
-                'tech_stack' => ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
-                'architecture_notes' => 'Berbasis transaksi database untuk menjaga konsistensi status peminjaman barang dan mencegah jadwal penggunaan ruang yang bertabrakan.',
-                'thumbnail_variant' => 'asset-ledger',
-                'live_url' => null,
-                'repo_url' => null,
-                'year' => '2026',
-                'is_featured' => false,
-                'sort_order' => 3,
-            ],
-            [
                 'slug' => 'keamanan-iot-esp32',
                 'title' => 'Prototipe Keamanan IoT berbasis ESP32',
                 'category' => 'Hardware & IoT',
@@ -93,7 +73,7 @@ class PortfolioSeeder extends Seeder
                 'repo_url' => null,
                 'year' => '2026',
                 'is_featured' => false,
-                'sort_order' => 4,
+                'sort_order' => 3,
             ],
         ];
 

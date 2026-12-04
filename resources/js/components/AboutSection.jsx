@@ -39,7 +39,7 @@ export function AboutSection({ owner, education, experience, stats }) {
                                     alt={`Foto profil ${owner.name}`}
                                     width="64"
                                     height="64"
-                                    className="h-16 w-16 rounded-[var(--radius-md)] object-cover border"
+                                    className="h-16 w-16 rounded-[var(--radius-md)] object-cover object-top border"
                                     style={{ borderColor: 'var(--md-outline-variant)' }}
                                 />
                             ) : (

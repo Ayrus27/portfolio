@@ -194,7 +194,11 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                             )}
 
                             {secondaryProjects.length > 0 && (
-                                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                                <div
+                                    className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${
+                                        secondaryProjects.length >= 3 ? 'lg:grid-cols-3' : ''
+                                    }`}
+                                >
                                     {secondaryProjects.map((project) => (
                                         <article
                                             key={project.id}

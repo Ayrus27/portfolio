@@ -10,7 +10,7 @@ return [
         'program' => 'S1 Ilmu Komputer',
         'tagline' => 'Merancang aplikasi web full-stack, arsitektur sistem terstruktur, integrasi IoT, dan antarmuka 3D interaktif yang bersih dan terukur.',
         'bio' => 'Mahasiswa S1 Ilmu Komputer di Universitas Putra Bangsa yang berfokus pada pengembangan aplikasi web berbasis Laravel dan React, perancangan basis data relasional, eksplorasi antarmuka 3D dengan Three.js, serta integrasi perangkat keras IoT berbasis ESP32.',
-        'avatar_url' => env('AYRUSDEV_AVATAR_URL'),
+        'avatar_url' => env('AYRUSDEV_AVATAR_URL', '/images/surya-profile.jpg'),
         'location' => 'Indonesia',
     ],
 

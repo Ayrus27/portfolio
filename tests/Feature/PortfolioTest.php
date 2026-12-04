@@ -26,6 +26,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('AyrusDev | Surya Subekti : Portfolio');
         $response->assertSee('Surya Subekti');
         $response->assertSee('TK Tunas Mekar PGRI Kebumen');
+        $response->assertDontSee('Sistem Sarpras UPB');
         $response->assertDontSee('—');
     }
 
@@ -38,10 +39,14 @@ class PortfolioTest extends TestCase
         $response->assertOk()
             ->assertJsonPath('brand', 'AyrusDev')
             ->assertJsonPath('owner.name', 'Surya Subekti')
-            ->assertJsonPath('stats.projects_count', 4)
+            ->assertJsonPath('owner.avatar_url', '/images/surya-profile.jpg')
+            ->assertJsonPath('stats.projects_count', 3)
             ->assertJsonPath('stats.certificates_count', 0)
             ->assertJsonPath('stats.achievements_count', 0)
-            ->assertJsonCount(4, 'projects');
+            ->assertJsonCount(3, 'projects')
+            ->assertJsonMissing(['slug' => 'sistem-sarpras-upb']);
+
+        $this->assertFileExists(public_path('images/surya-profile.jpg'));
     }
 
     public function test_contact_form_validates_and_persists_message_with_mail(): void
