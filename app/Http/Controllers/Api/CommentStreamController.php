@@ -3,12 +3,16 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Comment;
+use App\Services\FirebasePortfolioRepository;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CommentStreamController extends Controller
 {
+    public function __construct(private readonly FirebasePortfolioRepository $repository)
+    {
+    }
+
     public function stream(Request $request): StreamedResponse
     {
         $afterId = max(
@@ -33,28 +37,22 @@ class CommentStreamController extends Controller
                     break;
                 }
 
-                $newComments = Comment::query()
-                    ->where('is_visible', true)
-                    ->where('id', '>', $cursorId)
-                    ->orderBy('id')
-                    ->limit(25)
-                    ->get();
+                $batch = $this->repository->getVisibleCommentsAfter($cursorId, 25);
+                $newComments = $batch['items'];
 
-                if ($newComments->isNotEmpty()) {
-                    $total = Comment::query()
-                        ->where('is_visible', true)
-                        ->count();
+                if ($newComments !== []) {
+                    $total = $batch['total'];
 
                     foreach ($newComments as $comment) {
                         $payload = json_encode([
-                            'comment' => $comment->toPublicArray(),
+                            'comment' => $comment,
                             'total' => $total,
                         ], JSON_UNESCAPED_UNICODE);
 
-                        echo "id: {$comment->id}\n";
+                        echo "id: {$comment['id']}\n";
                         echo "event: comment\n";
                         echo "data: {$payload}\n\n";
-                        $cursorId = $comment->id;
+                        $cursorId = (int) $comment['id'];
                     }
 
                     $this->flushStream();

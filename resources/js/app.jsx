@@ -37,7 +37,7 @@ function PortfolioApp({ data }) {
 
     return (
         <div className="flex min-h-dvh flex-col">
-            <Header />
+            <Header social={data.social} />
 
             <main id="main-content" tabIndex={-1} className="flex-1">
                 <HeroSection owner={data.owner} social={data.social} />
@@ -46,6 +46,7 @@ function PortfolioApp({ data }) {
                     education={data.education || []}
                     experience={data.experience || []}
                     stats={data.stats || { projects_count: 0, certificates_count: 0, achievements_count: 0 }}
+                    social={data.social}
                 />
                 <SpotifySection spotify={data.spotify} />
                 <PortfolioSection

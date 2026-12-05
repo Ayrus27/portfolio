@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { GuestbookPanel } from './GuestbookPanel';
-import { ExternalLinkIcon, GithubIcon, MailIcon } from './Icons';
+import { ExternalLinkIcon, GithubIcon, MailIcon, WhatsAppIcon } from './Icons';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +11,11 @@ export function ContactSection({ social, initialComments, onNotify }) {
     const [honeypot, setHoneypot] = useState('');
     const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
+    const [lastWhatsappUrl, setLastWhatsappUrl] = useState(null);
+
+    const whatsapp = social?.whatsapp;
+    const whatsappEndpoint = whatsapp?.url || '/whatsapp';
+    const directWhatsappUrl = whatsapp?.chat_url || whatsappEndpoint;
 
     const nameRef = useRef(null);
     const emailRef = useRef(null);
@@ -32,14 +37,20 @@ export function ContactSection({ social, initialComments, onNotify }) {
             return;
         }
 
+        const trimmedName = name.trim();
+        const trimmedEmail = email.trim();
+        const trimmedMessage = message.trim();
+        const plainName = trimmedName.replace(/<[^>]*>/g, '').trim();
+        const plainMessage = trimmedMessage.replace(/<[^>]*>/g, '').trim();
+
         const nextErrors = {};
-        if (name.trim().length < 2) {
+        if (plainName.length < 2) {
             nextErrors.name = 'Nama lengkap minimal 2 karakter.';
         }
-        if (!EMAIL_PATTERN.test(email.trim())) {
+        if (!EMAIL_PATTERN.test(trimmedEmail)) {
             nextErrors.email = 'Masukkan alamat email yang valid (contoh: nama@domain.com).';
         }
-        if (message.trim().length < 10) {
+        if (plainMessage.length < 10) {
             nextErrors.message = 'Pesan minimal 10 karakter agar maksud Anda jelas.';
         }
 
@@ -49,20 +60,31 @@ export function ContactSection({ social, initialComments, onNotify }) {
             return;
         }
 
+        const whatsappText = [
+            'Halo Surya Subekti (AyrusDev),',
+            '',
+            `Nama: ${plainName}`,
+            `Email: ${trimmedEmail}`,
+            `Pesan: ${plainMessage}`,
+        ].join('\n');
+        const whatsappUrl = `${whatsappEndpoint}${whatsappEndpoint.includes('?') ? '&' : '?'}text=${encodeURIComponent(whatsappText)}`;
+        const openedWindow = !honeypot ? window.open(whatsappUrl, '_blank', 'noopener,noreferrer') : null;
+
         setSubmitting(true);
         setErrors({});
 
         try {
             const response = await fetch('/api/contact', {
                 method: 'POST',
+                keepalive: true,
                 headers: {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                 },
                 body: JSON.stringify({
-                    name: name.trim(),
-                    email: email.trim(),
-                    message: message.trim(),
+                    name: trimmedName,
+                    email: trimmedEmail,
+                    message: trimmedMessage,
                     website: honeypot || null,
                 }),
             });
@@ -85,9 +107,12 @@ export function ContactSection({ social, initialComments, onNotify }) {
             setName('');
             setEmail('');
             setMessage('');
+            setLastWhatsappUrl(whatsappUrl);
             onNotify?.({
                 type: 'success',
-                message: payload.message || 'Pesan Anda berhasil dikirim.',
+                message: openedWindow
+                    ? 'Pesan tersimpan dan dialihkan ke WhatsApp Surya Subekti.'
+                    : 'Pesan tersimpan. Klik tombol Buka Chat WhatsApp di bawah untuk melanjutkan ke WhatsApp.',
             });
         } catch (error) {
             onNotify?.({
@@ -100,9 +125,10 @@ export function ContactSection({ social, initialComments, onNotify }) {
     };
 
     const socialEntries = [
-        social?.github,
-        social?.instagram,
-        social?.linkedin,
+        social?.whatsapp ? { key: 'whatsapp', ...social.whatsapp } : null,
+        social?.github ? { key: 'github', ...social.github } : null,
+        social?.instagram ? { key: 'instagram', ...social.instagram } : null,
+        social?.linkedin ? { key: 'linkedin', ...social.linkedin } : null,
     ].filter(Boolean);
 
     const errorList = Object.values(errors);
@@ -136,9 +162,14 @@ export function ContactSection({ social, initialComments, onNotify }) {
                                 borderColor: 'var(--md-outline-variant)',
                             }}
                         >
-                            <div className="flex items-center gap-2.5 border-b pb-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
-                                <MailIcon className="w-5 h-5" />
-                                <h3 className="font-display text-xl font-bold">Hubungi Saya</h3>
+                            <div className="flex items-center justify-between gap-3 border-b pb-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                <div className="flex items-center gap-2.5">
+                                    <WhatsAppIcon className="w-5 h-5" />
+                                    <h3 className="font-display text-xl font-bold">Hubungi Saya</h3>
+                                </div>
+                                <span className="font-mono text-xs" style={{ color: 'var(--md-primary)' }}>
+                                    Terkoneksi WhatsApp
+                                </span>
                             </div>
 
                             {errorList.length > 0 && (
@@ -255,16 +286,57 @@ export function ContactSection({ social, initialComments, onNotify }) {
                                     <button
                                         type="submit"
                                         disabled={submitting}
-                                        className="inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-sm)] px-5 text-sm font-semibold transition-opacity hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+                                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] px-5 text-sm font-semibold transition-opacity hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
                                         style={{
                                             backgroundColor: 'var(--md-primary)',
                                             color: 'var(--md-on-primary)',
                                         }}
                                     >
-                                        {submitting ? 'Mengirim Pesan...' : 'Kirim Pesan'}
+                                        <WhatsAppIcon className="w-4 h-4" />
+                                        <span>{submitting ? 'Menghubungkan ke WhatsApp...' : 'Kirim Pesan via WhatsApp'}</span>
                                     </button>
                                 </div>
+
+                                {lastWhatsappUrl && (
+                                    <div
+                                        className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] border px-4 py-3 text-xs"
+                                        style={{
+                                            backgroundColor: 'var(--md-surface-container-low)',
+                                            borderColor: 'var(--md-outline-variant)',
+                                            color: 'var(--md-on-surface-variant)',
+                                        }}
+                                    >
+                                        <span>Siap dikirim ke WhatsApp Surya Subekti.</span>
+                                        <a
+                                            href={lastWhatsappUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex min-h-11 items-center gap-1.5 font-semibold"
+                                            style={{ color: 'var(--md-primary)' }}
+                                        >
+                                            <span>Buka Chat WhatsApp</span>
+                                            <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                        </a>
+                                    </div>
+                                )}
                             </form>
+
+                            <div className="mt-5 border-t pt-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                <a
+                                    href={directWhatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
+                                    style={{
+                                        borderColor: 'var(--md-outline)',
+                                        color: 'var(--md-on-surface)',
+                                    }}
+                                >
+                                    <WhatsAppIcon className="w-4 h-4" />
+                                    <span>Chat Langsung via WhatsApp</span>
+                                    <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                </a>
+                            </div>
                         </div>
 
                         <div
@@ -293,7 +365,9 @@ export function ContactSection({ social, initialComments, onNotify }) {
                                                 }}
                                             >
                                                 <span className="flex items-center gap-2.5">
-                                                    <GithubIcon className="w-4 h-4" />
+                                                    {item.key === 'whatsapp' && <WhatsAppIcon className="w-4 h-4" />}
+                                                    {item.key === 'github' && <GithubIcon className="w-4 h-4" />}
+                                                    {item.key !== 'whatsapp' && item.key !== 'github' && <MailIcon className="w-4 h-4" />}
                                                     <span>{item.label}</span>
                                                 </span>
                                                 <span className="flex items-center gap-1.5 font-mono text-xs" style={{ color: 'var(--md-primary)' }}>

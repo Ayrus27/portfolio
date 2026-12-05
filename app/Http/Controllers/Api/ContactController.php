@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Services\FirebasePortfolioRepository;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -14,6 +16,10 @@ use Throwable;
 
 class ContactController extends Controller
 {
+    public function __construct(private readonly FirebasePortfolioRepository $repository)
+    {
+    }
+
     public function store(StoreContactMessageRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -34,13 +40,21 @@ class ContactController extends Controller
             ]);
         }
 
-        $contactMessage = ContactMessage::query()->create([
+        $saved = $this->repository->createContactMessage([
             'name' => $name,
             'email' => $email,
             'message' => $message,
             'ip_address' => $request->ip(),
             'user_agent' => mb_substr((string) ($request->userAgent() ?? ''), 0, 512),
         ]);
+
+        $contactMessage = new ContactMessage([
+            'name' => $saved['name'],
+            'email' => $saved['email'],
+            'message' => $saved['message'],
+        ]);
+        $contactMessage->id = $saved['id'];
+        $contactMessage->created_at = Carbon::parse($saved['created_at']);
 
         try {
             $recipient = (string) config('ayrusdev.contact.recipient_email');
@@ -49,7 +63,7 @@ class ContactController extends Controller
             }
         } catch (Throwable $exception) {
             Log::warning('Gagal mengirim notifikasi email kontak.', [
-                'contact_message_id' => $contactMessage->id,
+                'contact_message_id' => $saved['id'],
                 'error' => $exception->getMessage(),
             ]);
         }
@@ -57,9 +71,9 @@ class ContactController extends Controller
         return response()->json([
             'message' => 'Pesan Anda berhasil dikirim dan tersimpan. Terima kasih telah menghubungi AyrusDev.',
             'data' => [
-                'id' => $contactMessage->id,
-                'name' => $contactMessage->name,
-                'created_at' => $contactMessage->created_at?->toIso8601String(),
+                'id' => $saved['id'],
+                'name' => $saved['name'],
+                'created_at' => $saved['created_at'],
             ],
         ], 201);
     }

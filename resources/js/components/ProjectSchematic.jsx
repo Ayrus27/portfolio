@@ -55,6 +55,37 @@ export function ProjectSchematic({ variant, title }) {
         );
     }
 
+    if (variant === 'mobile-pos') {
+        return (
+            <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
+                <rect width="400" height="250" fill="var(--md-surface-container-low)" />
+                <rect x="54" y="28" width="112" height="194" rx="14" stroke="var(--md-primary)" strokeWidth="1.75" fill="var(--md-surface-container-lowest)" />
+                <rect x="92" y="38" width="36" height="5" rx="2.5" fill="var(--md-outline-variant)" />
+                <rect x="68" y="54" width="84" height="22" rx="4" fill="var(--md-primary-container)" />
+                <line x1="76" y1="65" x2="124" y2="65" stroke="var(--md-on-primary-container)" strokeWidth="2" strokeLinecap="round" />
+                <rect x="68" y="86" width="38" height="34" rx="5" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <rect x="114" y="86" width="38" height="34" rx="5" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <rect x="68" y="128" width="38" height="34" rx="5" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <rect x="114" y="128" width="38" height="34" rx="5" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-low)" />
+                <rect x="68" y="174" width="84" height="30" rx="6" fill="var(--md-primary)" />
+                <line x1="84" y1="189" x2="136" y2="189" stroke="var(--md-surface-container-lowest)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="166" y1="125" x2="208" y2="125" stroke="var(--md-primary)" strokeWidth="2" strokeDasharray="4 4" />
+                <circle cx="187" cy="125" r="7" fill="var(--md-primary-container)" stroke="var(--md-primary)" strokeWidth="2" />
+                <rect x="208" y="42" width="138" height="166" rx="10" stroke="var(--md-outline-variant)" fill="var(--md-surface-container-lowest)" />
+                <rect x="224" y="58" width="66" height="8" rx="3" fill="var(--md-primary)" />
+                <circle cx="322" cy="62" r="4" fill="var(--md-primary)" />
+                <rect x="226" y="106" width="18" height="26" rx="3" fill="var(--md-primary-container)" />
+                <rect x="252" y="94" width="18" height="38" rx="3" fill="var(--md-primary-container)" />
+                <rect x="278" y="100" width="18" height="32" rx="3" fill="var(--md-primary-container)" />
+                <rect x="304" y="80" width="18" height="52" rx="3" fill="var(--md-primary)" />
+                <line x1="224" y1="138" x2="330" y2="138" stroke="var(--md-outline-variant)" />
+                <line x1="224" y1="156" x2="296" y2="156" stroke="var(--md-outline)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="224" y1="172" x2="318" y2="172" stroke="var(--md-outline-variant)" strokeWidth="2" strokeLinecap="round" />
+                <line x1="224" y1="188" x2="278" y2="188" stroke="var(--md-outline-variant)" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+        );
+    }
+
     return (
         <svg viewBox="0 0 400 250" width="400" height="250" className="h-full w-full" fill="none" role="img" aria-label={label}>
             <rect width="400" height="250" fill="var(--md-surface-container-low)" />

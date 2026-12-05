@@ -15,8 +15,10 @@ class Project extends Model
         'description',
         'features',
         'tech_stack',
+        'team_members',
         'architecture_notes',
         'thumbnail_variant',
+        'image_url',
         'live_url',
         'repo_url',
         'year',
@@ -32,6 +34,7 @@ class Project extends Model
         return [
             'features' => 'array',
             'tech_stack' => 'array',
+            'team_members' => 'array',
             'is_featured' => 'boolean',
             'sort_order' => 'integer',
         ];

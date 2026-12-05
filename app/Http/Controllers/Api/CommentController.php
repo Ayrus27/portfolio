@@ -4,36 +4,29 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCommentRequest;
-use App\Models\Comment;
+use App\Services\FirebasePortfolioRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class CommentController extends Controller
 {
+    public function __construct(private readonly FirebasePortfolioRepository $repository)
+    {
+    }
+
     public function index(Request $request): JsonResponse
     {
         $perPage = 10;
-        $paginator = Comment::query()
-            ->where('is_visible', true)
-            ->orderByDesc('id')
-            ->paginate($perPage);
-
-        $items = collect($paginator->items())
-            ->map(fn (Comment $comment): array => $comment->toPublicArray())
-            ->values()
-            ->all();
-
-        $latestId = (int) (Comment::query()
-            ->where('is_visible', true)
-            ->max('id') ?? 0);
+        $page = max(1, (int) $request->query('page', 1));
+        $paginated = $this->repository->paginateVisibleComments($page, $perPage);
 
         return response()->json([
-            'data' => $items,
-            'total' => $paginator->total(),
-            'has_more' => $paginator->hasMorePages(),
-            'next_page' => $paginator->hasMorePages() ? $paginator->currentPage() + 1 : null,
-            'latest_id' => $latestId,
+            'data' => $paginated['items'],
+            'total' => $paginated['total'],
+            'has_more' => $paginated['has_more'],
+            'next_page' => $paginated['next_page'],
+            'latest_id' => $paginated['latest_id'],
         ]);
     }
 
@@ -61,7 +54,7 @@ class CommentController extends Controller
             $avatarPath = $request->file('avatar')->store('avatars', 'public');
         }
 
-        $comment = Comment::query()->create([
+        $created = $this->repository->createComment([
             'author_name' => $authorName,
             'body' => $body,
             'avatar_path' => $avatarPath,
@@ -70,14 +63,10 @@ class CommentController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        $total = Comment::query()
-            ->where('is_visible', true)
-            ->count();
-
         return response()->json([
             'message' => 'Komentar Anda berhasil dipublikasikan.',
-            'data' => $comment->toPublicArray(),
-            'total' => $total,
+            'data' => $created['comment'],
+            'total' => $created['total'],
         ], 201);
     }
 }

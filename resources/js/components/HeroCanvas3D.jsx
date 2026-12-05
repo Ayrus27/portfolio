@@ -10,6 +10,12 @@ const ANCHOR_POS = new THREE.Vector3(0, 2.98, 0);
 const ROPE_NODES = 9;
 const ROPE_SEGMENTS = 24;
 const STRAP_WIDTH = 0.36;
+const CARD_TEX_WIDTH = 1024;
+const CARD_TEX_HEIGHT = 1536;
+const CARD_TEX_SCALE = 2;
+const LANYARD_TEX_WIDTH = 256;
+const LANYARD_TEX_HEIGHT = 1024;
+const LANYARD_TEX_SCALE = 2;
 
 function createRoundedShape(width, height, radius) {
     const shape = new THREE.Shape();
@@ -72,11 +78,16 @@ function drawCoverImageTopBiased(ctx, img, dx, dy, dw, dh) {
     ctx.drawImage(img, sx, sy, sWidth, sHeight, dx, dy, dw, dh);
 }
 
-function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
-    const w = canvas.width;
-    const h = canvas.height;
+function paintFrontCard(ctx, owner, portraitImg, universityLogoImg) {
+    const w = CARD_TEX_WIDTH;
+    const h = CARD_TEX_HEIGHT;
     const nameUpper = (owner?.name || 'Surya Subekti').toUpperCase();
     const universityUpper = (owner?.university || 'Universitas Putra Bangsa').toUpperCase();
+
+    ctx.save();
+    ctx.setTransform(CARD_TEX_SCALE, 0, 0, CARD_TEX_SCALE, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     ctx.fillStyle = '#F6F5F0';
     ctx.fillRect(0, 0, w, h);
@@ -110,10 +121,10 @@ function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
     ctx.fill();
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 23px "IBM Plex Mono", monospace';
+    ctx.font = '700 21px "IBM Plex Mono", monospace';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
-    ctx.fillText('FULL-STACK', 190, 155);
+    ctx.fillText('WEB & UI/UX', 190, 155);
 
     const hasUniversityLogo = Boolean(universityLogoImg && universityLogoImg.complete && universityLogoImg.naturalWidth > 0);
     const metaRightX = hasUniversityLogo ? w - 168 : w - 84;
@@ -151,7 +162,9 @@ function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
     ctx.clip();
 
     if (portraitImg && portraitImg.complete && portraitImg.naturalWidth > 0) {
+        ctx.filter = 'contrast(1.07) saturate(1.04) brightness(1.01)';
         drawCoverImageTopBiased(ctx, portraitImg, photoX, photoY, photoW, photoH);
+        ctx.filter = 'none';
     } else {
         ctx.fillStyle = '#D3EFEA';
         ctx.fillRect(photoX, photoY, photoW, photoH);
@@ -218,7 +231,7 @@ function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
 
     ctx.fillStyle = '#B4BDB9';
     ctx.font = '500 24px "IBM Plex Mono", monospace';
-    ctx.fillText('LARAVEL : REACT : THREE.JS : IOT', 84, h - 80);
+    ctx.fillText('LARAVEL : UI/UX : WORDPRESS : IOT', 84, h - 80);
 
     // Geometric barcode motif on bottom right.
     const barStartX = w - 310;
@@ -237,11 +250,17 @@ function paintFrontCard(ctx, canvas, owner, portraitImg, universityLogoImg) {
     ctx.fillStyle = '#5BD3C7';
     ctx.font = '500 22px "IBM Plex Mono", monospace';
     ctx.fillText('AYRUSDEV.MY.ID', w - 84, h - 80);
+    ctx.restore();
 }
 
-function paintBackCard(ctx, canvas, owner, brandLogoImg) {
-    const w = canvas.width;
-    const h = canvas.height;
+function paintBackCard(ctx, owner, brandLogoImg) {
+    const w = CARD_TEX_WIDTH;
+    const h = CARD_TEX_HEIGHT;
+
+    ctx.save();
+    ctx.setTransform(CARD_TEX_SCALE, 0, 0, CARD_TEX_SCALE, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     ctx.fillStyle = '#141918';
     ctx.fillRect(0, 0, w, h);
@@ -299,7 +318,7 @@ function paintBackCard(ctx, canvas, owner, brandLogoImg) {
         ['PEMILIK', owner?.name || 'Surya Subekti'],
         ['PROGRAM STUDI', owner?.program || 'S1 Ilmu Komputer'],
         ['UNIVERSITAS', owner?.university || 'Universitas Putra Bangsa'],
-        ['FOKUS UTAMA', 'Full-Stack Web, 3D & IoT ESP32'],
+        ['FOKUS UTAMA', 'Web Dev, UI/UX, WordPress & IoT'],
         ['GITHUB', '@Ayrus27 (github.com/Ayrus27)'],
     ];
 
@@ -322,24 +341,25 @@ function paintBackCard(ctx, canvas, owner, brandLogoImg) {
 
     ctx.fillStyle = '#B4BDB9';
     ctx.font = '500 24px "IBM Plex Mono", monospace';
-    ctx.fillText('STACK: LARAVEL 13 : REACT 19 : THREE.JS', 132, h - 194);
+    ctx.fillText('STACK: LARAVEL : WORDPRESS : FIGMA : IOT', 132, h - 194);
     ctx.fillStyle = '#5BD3C7';
     ctx.fillText('STATUS: TERBUKA UNTUK KOLABORASI', 132, h - 148);
+    ctx.restore();
 }
 
-function createLanyardTexture(maxAnisotropy) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 1024;
-    const ctx = canvas.getContext('2d');
+function paintLanyardCanvas(ctx) {
+    ctx.save();
+    ctx.setTransform(LANYARD_TEX_SCALE, 0, 0, LANYARD_TEX_SCALE, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     ctx.fillStyle = '#181F1E';
-    ctx.fillRect(0, 0, 256, 1024);
+    ctx.fillRect(0, 0, LANYARD_TEX_WIDTH, LANYARD_TEX_HEIGHT);
 
     // Subtle woven fabric border edges.
     ctx.fillStyle = '#252C2B';
-    ctx.fillRect(0, 0, 14, 1024);
-    ctx.fillRect(242, 0, 14, 1024);
+    ctx.fillRect(0, 0, 14, LANYARD_TEX_HEIGHT);
+    ctx.fillRect(242, 0, 14, LANYARD_TEX_HEIGHT);
 
     ctx.save();
     ctx.translate(128, 512);
@@ -357,6 +377,15 @@ function createLanyardTexture(maxAnisotropy) {
     ctx.fillStyle = '#5BD3C7';
     ctx.fillText(':', 265, 0);
     ctx.restore();
+    ctx.restore();
+}
+
+function createLanyardTexture(maxAnisotropy) {
+    const canvas = document.createElement('canvas');
+    canvas.width = LANYARD_TEX_WIDTH * LANYARD_TEX_SCALE;
+    canvas.height = LANYARD_TEX_HEIGHT * LANYARD_TEX_SCALE;
+    const ctx = canvas.getContext('2d');
+    paintLanyardCanvas(ctx);
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -364,7 +393,10 @@ function createLanyardTexture(maxAnisotropy) {
     texture.wrapT = THREE.RepeatWrapping;
     texture.repeat.set(1, 2.2);
     texture.anisotropy = maxAnisotropy;
-    return texture;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.generateMipmaps = true;
+    return { texture, ctx };
 }
 
 function StaticIdCardFallback({ owner }) {
@@ -388,7 +420,7 @@ function StaticIdCardFallback({ owner }) {
                     <div className="p-4">
                         <div className="flex items-center justify-between text-[11px] font-mono">
                             <span className="rounded px-2 py-0.5 font-semibold text-white" style={{ backgroundColor: '#0E6B64' }}>
-                                FULL-STACK
+                                WEB &amp; UI/UX
                             </span>
                             <span className="inline-flex items-center gap-1.5" style={{ color: '#4C5350' }}>
                                 <span>UPB</span>
@@ -459,56 +491,65 @@ export default function HeroCanvas3D({ theme, owner }) {
             return undefined;
         }
 
+        const getTargetPixelRatio = () => Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+
         const width = container.clientWidth || 380;
         const height = container.clientHeight || 480;
         const aspect = width / Math.max(1, height);
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(getTargetPixelRatio());
         renderer.setSize(width, height);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = theme === 'dark' ? 1.08 : 1.02;
+        renderer.toneMapping = THREE.NoToneMapping;
 
         container.innerHTML = '';
         container.appendChild(renderer.domElement);
 
-        const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const maxAnisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(36, aspect, 0.1, 50);
-        camera.position.set(0, 0.25, aspect < 0.72 ? 5.6 / aspect : 7.6);
+        camera.position.set(0, 0.25, aspect < 0.72 ? 5.2 / aspect : 6.95);
         camera.lookAt(0, 0.05, 0);
 
         const hemiLight = new THREE.HemisphereLight(
             0xffffff,
             theme === 'dark' ? 0x161b1a : 0xd9d5ca,
-            theme === 'dark' ? 1.15 : 1.35,
+            theme === 'dark' ? 0.95 : 1.0,
         );
         scene.add(hemiLight);
 
-        const keyLight = new THREE.DirectionalLight(0xffffff, theme === 'dark' ? 1.5 : 1.35);
-        keyLight.position.set(4, 6, 7);
+        const keyLight = new THREE.DirectionalLight(0xffffff, theme === 'dark' ? 0.85 : 0.78);
+        keyLight.position.set(3.5, 5.5, 8);
         scene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0x5bd3c7, theme === 'dark' ? 1.1 : 0.65);
+        const rimLight = new THREE.DirectionalLight(0x5bd3c7, theme === 'dark' ? 0.55 : 0.35);
         rimLight.position.set(-5, 2, -4);
         scene.add(rimLight);
 
-        // Card textures.
+        let disposed = false;
+
+        // Card textures rendered at 2x scale (2048 x 3072) for razor-sharp HD clarity.
         const frontCanvas = document.createElement('canvas');
-        frontCanvas.width = 1024;
-        frontCanvas.height = 1536;
+        frontCanvas.width = CARD_TEX_WIDTH * CARD_TEX_SCALE;
+        frontCanvas.height = CARD_TEX_HEIGHT * CARD_TEX_SCALE;
         const frontCtx = frontCanvas.getContext('2d');
-        paintFrontCard(frontCtx, frontCanvas, owner, null, null);
+        paintFrontCard(frontCtx, owner, null, null);
 
         const frontTexture = new THREE.CanvasTexture(frontCanvas);
         frontTexture.colorSpace = THREE.SRGBColorSpace;
         frontTexture.anisotropy = maxAnisotropy;
+        frontTexture.minFilter = THREE.LinearMipmapLinearFilter;
+        frontTexture.magFilter = THREE.LinearFilter;
+        frontTexture.generateMipmaps = true;
 
         let portraitImg = null;
         let universityLogoImg = null;
 
         const repaintFrontCard = () => {
-            paintFrontCard(frontCtx, frontCanvas, owner, portraitImg, universityLogoImg);
+            if (disposed) {
+                return;
+            }
+            paintFrontCard(frontCtx, owner, portraitImg, universityLogoImg);
             frontTexture.needsUpdate = true;
             controlsRef.current?.wake();
         };
@@ -528,25 +569,44 @@ export default function HeroCanvas3D({ theme, owner }) {
         }
 
         const backCanvas = document.createElement('canvas');
-        backCanvas.width = 1024;
-        backCanvas.height = 1536;
+        backCanvas.width = CARD_TEX_WIDTH * CARD_TEX_SCALE;
+        backCanvas.height = CARD_TEX_HEIGHT * CARD_TEX_SCALE;
         const backCtx = backCanvas.getContext('2d');
-        paintBackCard(backCtx, backCanvas, owner, null);
+        paintBackCard(backCtx, owner, null);
 
         const backTexture = new THREE.CanvasTexture(backCanvas);
         backTexture.colorSpace = THREE.SRGBColorSpace;
         backTexture.anisotropy = maxAnisotropy;
+        backTexture.minFilter = THREE.LinearMipmapLinearFilter;
+        backTexture.magFilter = THREE.LinearFilter;
+        backTexture.generateMipmaps = true;
 
         const brandLogoImg = new Image();
         brandLogoImg.crossOrigin = 'anonymous';
-        brandLogoImg.onload = () => {
-            paintBackCard(backCtx, backCanvas, owner, brandLogoImg);
+        const repaintBackCard = () => {
+            if (disposed) {
+                return;
+            }
+            paintBackCard(backCtx, owner, brandLogoImg);
             backTexture.needsUpdate = true;
             controlsRef.current?.wake();
         };
+        brandLogoImg.onload = repaintBackCard;
         brandLogoImg.src = '/images/ayrus-logo.png';
 
-        const lanyardTexture = createLanyardTexture(maxAnisotropy);
+        const { texture: lanyardTexture, ctx: lanyardCtx } = createLanyardTexture(maxAnisotropy);
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (disposed) {
+                    return;
+                }
+                repaintFrontCard();
+                repaintBackCard();
+                paintLanyardCanvas(lanyardCtx);
+                lanyardTexture.needsUpdate = true;
+            });
+        }
 
         // Card 3D assembly.
         const cardGroup = new THREE.Group();
@@ -558,8 +618,8 @@ export default function HeroCanvas3D({ theme, owner }) {
             bevelEnabled: true,
             bevelThickness: 0.008,
             bevelSize: 0.008,
-            bevelSegments: 3,
-            curveSegments: 16,
+            bevelSegments: 4,
+            curveSegments: 24,
         });
         bodyGeo.translate(0, 0, -CARD_DEPTH / 2);
 
@@ -575,27 +635,27 @@ export default function HeroCanvas3D({ theme, owner }) {
         const faceH = CARD_HEIGHT - 0.014;
         const faceShape = createRoundedShape(faceW, faceH, CARD_RADIUS - 0.006);
 
-        const frontGeo = new THREE.ShapeGeometry(faceShape, 16);
+        const frontGeo = new THREE.ShapeGeometry(faceShape, 24);
         normalizePlaneUVs(frontGeo, faceW, faceH);
         const frontMat = new THREE.MeshPhysicalMaterial({
             map: frontTexture,
-            roughness: 0.24,
-            metalness: 0.03,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.14,
+            roughness: 0.48,
+            metalness: 0.02,
+            clearcoat: 0.22,
+            clearcoatRoughness: 0.35,
         });
         const frontMesh = new THREE.Mesh(frontGeo, frontMat);
         frontMesh.position.z = CARD_DEPTH / 2 + 0.009;
         cardGroup.add(frontMesh);
 
-        const backGeo = new THREE.ShapeGeometry(faceShape, 16);
+        const backGeo = new THREE.ShapeGeometry(faceShape, 24);
         normalizePlaneUVs(backGeo, faceW, faceH);
         const backMat = new THREE.MeshPhysicalMaterial({
             map: backTexture,
-            roughness: 0.28,
-            metalness: 0.04,
-            clearcoat: 0.85,
-            clearcoatRoughness: 0.18,
+            roughness: 0.45,
+            metalness: 0.03,
+            clearcoat: 0.25,
+            clearcoatRoughness: 0.35,
         });
         const backMesh = new THREE.Mesh(backGeo, backMat);
         backMesh.position.z = -(CARD_DEPTH / 2 + 0.009);
@@ -821,8 +881,9 @@ export default function HeroCanvas3D({ theme, owner }) {
             const h = container.clientHeight || 480;
             const nextAspect = w / Math.max(1, h);
             camera.aspect = nextAspect;
-            camera.position.z = nextAspect < 0.72 ? 5.6 / nextAspect : 7.6;
+            camera.position.z = nextAspect < 0.72 ? 5.2 / nextAspect : 6.95;
             camera.updateProjectionMatrix();
+            renderer.setPixelRatio(getTargetPixelRatio());
             renderer.setSize(w, h);
         };
         window.addEventListener('resize', onResize, { passive: true });
@@ -1018,6 +1079,7 @@ export default function HeroCanvas3D({ theme, owner }) {
         animationFrameId = requestAnimationFrame(animate);
 
         return () => {
+            disposed = true;
             if (animationFrameId !== null) {
                 cancelAnimationFrame(animationFrameId);
             }
@@ -1060,7 +1122,7 @@ export default function HeroCanvas3D({ theme, owner }) {
             <div
                 ref={containerRef}
                 style={{ touchAction: 'pan-y' }}
-                className="h-[350px] w-full sm:h-[410px] lg:h-[440px]"
+                className="h-[390px] w-full sm:h-[450px] lg:h-[490px]"
                 role="img"
                 aria-label={`Kartu identitas pengembang 3D interaktif milik ${owner?.name || 'Surya Subekti'} yang tergantung pada tali lanyard dan dapat ditarik atau diklik`}
             />

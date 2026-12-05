@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
+import { WhatsAppIcon } from './Icons';
 
-export function AboutSection({ owner, education, experience, stats }) {
+export function AboutSection({ owner, education, experience, stats, social }) {
+    const whatsappHref = social?.whatsapp?.chat_url || social?.whatsapp?.url || '#contact';
+    const isExternalWhatsapp = whatsappHref.startsWith('http') || whatsappHref.startsWith('/whatsapp');
     const statItems = [
         { label: 'Projects', sublabel: 'Karya yang dibuat', value: stats.projects_count },
         { label: 'Certificates', sublabel: 'Skill tervalidasi', value: stats.certificates_count },
@@ -103,14 +106,17 @@ export function AboutSection({ owner, education, experience, stats }) {
                                 Lihat Projek
                             </a>
                             <a
-                                href="#contact"
-                                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-5 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
+                                href={whatsappHref}
+                                target={isExternalWhatsapp ? '_blank' : undefined}
+                                rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
+                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-5 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)]"
                                 style={{
                                     borderColor: 'var(--md-outline)',
                                     color: 'var(--md-on-surface)',
                                 }}
                             >
-                                Hubungi Saya
+                                <WhatsAppIcon className="w-4 h-4" />
+                                <span>Hubungi Saya</span>
                             </a>
                         </div>
                     </motion.div>
@@ -185,16 +191,31 @@ export function AboutSection({ owner, education, experience, stats }) {
                                         className="flex items-start gap-4 py-5"
                                         style={{ borderColor: 'var(--md-outline-variant)' }}
                                     >
-                                        <div
-                                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-[11px] font-medium text-center leading-tight px-1"
-                                            style={{
-                                                backgroundColor: 'var(--md-surface-container-lowest)',
-                                                borderColor: 'var(--md-outline-variant)',
-                                                color: 'var(--md-on-surface-variant)',
-                                            }}
-                                        >
-                                            {item.short_code}
-                                        </div>
+                                        {item.logo_url ? (
+                                            <img
+                                                src={item.logo_url}
+                                                alt={`Logo ${item.organization}`}
+                                                width="48"
+                                                height="48"
+                                                loading="lazy"
+                                                className="h-12 w-12 shrink-0 rounded-[var(--radius-sm)] object-contain border p-1.5"
+                                                style={{
+                                                    backgroundColor: '#FFFFFF',
+                                                    borderColor: 'var(--md-outline-variant)',
+                                                }}
+                                            />
+                                        ) : (
+                                            <div
+                                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border font-mono text-[11px] font-medium text-center leading-tight px-1"
+                                                style={{
+                                                    backgroundColor: 'var(--md-surface-container-lowest)',
+                                                    borderColor: 'var(--md-outline-variant)',
+                                                    color: 'var(--md-on-surface-variant)',
+                                                }}
+                                            >
+                                                {item.short_code}
+                                            </div>
+                                        )}
 
                                         <div className="min-w-0 flex-1">
                                             <div className="flex flex-wrap items-baseline justify-between gap-2">

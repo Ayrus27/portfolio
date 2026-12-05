@@ -8,6 +8,8 @@ export function Footer({ owner, social }) {
     };
 
     const github = social?.github;
+    const whatsapp = social?.whatsapp;
+    const whatsappHref = whatsapp?.chat_url || whatsapp?.url;
 
     return (
         <footer
@@ -76,6 +78,17 @@ export function Footer({ owner, social }) {
                                 style={{ color: 'var(--md-primary)' }}
                             >
                                 GitHub
+                            </a>
+                        )}
+                        {whatsappHref && (
+                            <a
+                                href={whatsappHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3 text-sm font-medium transition-colors hover:bg-[var(--md-surface-container)]"
+                                style={{ color: 'var(--md-primary)' }}
+                            >
+                                WhatsApp
                             </a>
                         )}
                     </nav>

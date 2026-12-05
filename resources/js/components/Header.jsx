@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons';
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon, WhatsAppIcon } from './Icons';
 
 const NAV_ITEMS = [
     { id: 'home', label: 'Home', href: '#home' },
@@ -9,7 +9,7 @@ const NAV_ITEMS = [
     { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
-export function Header() {
+export function Header({ social }) {
     const { theme, toggleTheme } = useTheme();
     const [activeId, setActiveId] = useState('home');
     const [scrolled, setScrolled] = useState(false);
@@ -72,6 +72,8 @@ export function Header() {
     };
 
     const nextThemeLabel = theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap';
+    const whatsappHref = social?.whatsapp?.chat_url || social?.whatsapp?.url || '#contact';
+    const isExternalWhatsapp = whatsappHref.startsWith('http') || whatsappHref.startsWith('/whatsapp');
 
     return (
         <>
@@ -149,14 +151,17 @@ export function Header() {
                         </button>
 
                         <a
-                            href="#contact"
-                            className="hidden sm:inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] px-4 text-sm font-semibold transition-opacity hover:opacity-90 active:scale-[0.98]"
+                            href={whatsappHref}
+                            target={isExternalWhatsapp ? '_blank' : undefined}
+                            rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
+                            className="hidden sm:inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] px-4 text-sm font-semibold transition-opacity hover:opacity-90 active:scale-[0.98]"
                             style={{
                                 backgroundColor: 'var(--md-primary)',
                                 color: 'var(--md-on-primary)',
                             }}
                         >
-                            Hubungi Saya
+                            <WhatsAppIcon className="w-4 h-4" />
+                            <span>Hubungi Saya</span>
                         </a>
 
                         <button
@@ -256,15 +261,18 @@ export function Header() {
 
                         <div className="pt-6 border-t" style={{ borderColor: 'var(--md-outline-variant)' }}>
                             <a
-                                href="#contact"
+                                href={whatsappHref}
+                                target={isExternalWhatsapp ? '_blank' : undefined}
+                                rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
                                 onClick={() => setMobileOpen(false)}
-                                className="flex min-h-12 w-full items-center justify-center rounded-[var(--radius-sm)] px-4 text-sm font-semibold"
+                                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] px-4 text-sm font-semibold"
                                 style={{
                                     backgroundColor: 'var(--md-primary)',
                                     color: 'var(--md-on-primary)',
                                 }}
                             >
-                                Hubungi Saya
+                                <WhatsAppIcon className="w-4 h-4" />
+                                <span>Hubungi Saya</span>
                             </a>
                         </div>
                     </div>

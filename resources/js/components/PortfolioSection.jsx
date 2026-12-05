@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { CertificateLightbox } from './CertificateLightbox';
-import { LayersIcon } from './Icons';
+import { ExternalLinkIcon, GithubIcon, LayersIcon } from './Icons';
 import { ProjectDetailModal } from './ProjectDetailModal';
 import { ProjectSchematic } from './ProjectSchematic';
 
@@ -129,10 +129,24 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                     }}
                                 >
                                     <div
-                                        className="aspect-[16/10] w-full border-b lg:col-span-6 lg:aspect-auto lg:border-b-0 lg:border-r"
-                                        style={{ borderColor: 'var(--md-outline-variant)' }}
+                                        className="aspect-[16/10] w-full overflow-hidden border-b lg:col-span-6 lg:aspect-auto lg:border-b-0 lg:border-r"
+                                        style={{
+                                            backgroundColor: 'var(--md-surface-container-low)',
+                                            borderColor: 'var(--md-outline-variant)',
+                                        }}
                                     >
-                                        <ProjectSchematic variant={featuredProject.thumbnail_variant} title={featuredProject.title} />
+                                        {featuredProject.image_url ? (
+                                            <img
+                                                src={featuredProject.image_url}
+                                                alt={featuredProject.title}
+                                                width="1024"
+                                                height="571"
+                                                loading="lazy"
+                                                className="h-full w-full object-cover"
+                                            />
+                                        ) : (
+                                            <ProjectSchematic variant={featuredProject.thumbnail_variant} title={featuredProject.title} />
+                                        )}
                                     </div>
 
                                     <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
@@ -176,7 +190,7 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                             </ul>
                                         </div>
 
-                                        <div className="mt-6 pt-5 border-t" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                        <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5" style={{ borderColor: 'var(--md-outline-variant)' }}>
                                             <button
                                                 type="button"
                                                 onClick={() => setSelectedProject(featuredProject)}
@@ -188,6 +202,24 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                             >
                                                 Lihat Detail
                                             </button>
+
+                                            {featuredProject.repo_url && (
+                                                <a
+                                                    href={featuredProject.repo_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    aria-label={`Repositori GitHub ${featuredProject.title}`}
+                                                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
+                                                    style={{
+                                                        borderColor: 'var(--md-outline)',
+                                                        color: 'var(--md-on-surface)',
+                                                    }}
+                                                >
+                                                    <GithubIcon className="w-4 h-4" />
+                                                    <span>GitHub</span>
+                                                    <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                                </a>
+                                            )}
                                         </div>
                                     </div>
                                 </article>
@@ -209,10 +241,24 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                             }}
                                         >
                                             <div
-                                                className="aspect-[16/10] w-full border-b"
-                                                style={{ borderColor: 'var(--md-outline-variant)' }}
+                                                className="aspect-video w-full overflow-hidden border-b"
+                                                style={{
+                                                    backgroundColor: 'var(--md-surface-container-low)',
+                                                    borderColor: 'var(--md-outline-variant)',
+                                                }}
                                             >
-                                                <ProjectSchematic variant={project.thumbnail_variant} title={project.title} />
+                                                {project.image_url ? (
+                                                    <img
+                                                        src={project.image_url}
+                                                        alt={project.title}
+                                                        width="1024"
+                                                        height="571"
+                                                        loading="lazy"
+                                                        className="h-full w-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <ProjectSchematic variant={project.thumbnail_variant} title={project.title} />
+                                                )}
                                             </div>
 
                                             <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
@@ -243,11 +289,11 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                                     </ul>
                                                 </div>
 
-                                                <div className="mt-6 pt-4 border-t" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                                <div className="mt-6 flex items-center gap-2.5 border-t pt-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
                                                     <button
                                                         type="button"
                                                         onClick={() => setSelectedProject(project)}
-                                                        className="inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
+                                                        className="inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
                                                         style={{
                                                             borderColor: 'var(--md-outline)',
                                                             color: 'var(--md-on-surface)',
@@ -255,6 +301,24 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                                     >
                                                         Lihat Detail
                                                     </button>
+
+                                                    {project.repo_url && (
+                                                        <a
+                                                            href={project.repo_url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            aria-label={`Repositori GitHub ${project.title}`}
+                                                            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-4 text-sm font-semibold transition-opacity hover:opacity-90 active:scale-[0.98]"
+                                                            style={{
+                                                                backgroundColor: 'var(--md-primary)',
+                                                                color: 'var(--md-on-primary)',
+                                                            }}
+                                                        >
+                                                            <GithubIcon className="w-4 h-4" />
+                                                            <span>GitHub</span>
+                                                            <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                                        </a>
+                                                    )}
                                                 </div>
                                             </div>
                                         </article>

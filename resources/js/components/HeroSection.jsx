@@ -1,21 +1,22 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
-import { ExternalLinkIcon, GithubIcon } from './Icons';
+import { ExternalLinkIcon, GithubIcon, WhatsAppIcon } from './Icons';
 
 const HeroCanvas3D = lazy(() => import('./HeroCanvas3D'));
 
-const CORE_STACK = ['Laravel', 'React', 'Vite', 'Tailwind CSS', 'Three.js', 'ESP32'];
+const CORE_STACK = ['Laravel', 'WordPress', 'Tailwind CSS', 'Figma', 'MySQL', 'ESP32'];
 const HERO_ROLES = [
-    'Full-Stack Web Developer',
-    'React & Three.js Enthusiast',
+    'Web Developer',
+    'UI/UX',
+    'WordPress',
     'Laravel & IoT Builder',
 ];
 
 function CanvasLoadingFallback() {
     return (
         <div
-            className="mx-auto flex h-[350px] w-full max-w-2xl items-center justify-center sm:h-[410px] lg:h-[440px]"
+            className="mx-auto flex h-[390px] w-full max-w-2xl items-center justify-center sm:h-[450px] lg:h-[490px]"
             style={{ color: 'var(--md-on-surface-variant)' }}
         >
             <span className="font-mono text-xs">Memuat kartu 3D...</span>
@@ -47,6 +48,8 @@ function useReducedMotionPreference() {
 export function HeroSection({ owner, social }) {
     const { theme } = useTheme();
     const github = social?.github;
+    const whatsappHref = social?.whatsapp?.chat_url || social?.whatsapp?.url || '#contact';
+    const isExternalWhatsapp = whatsappHref.startsWith('http') || whatsappHref.startsWith('/whatsapp');
     const prefersReducedMotion = useReducedMotionPreference();
 
     const [roleIndex, setRoleIndex] = useState(0);
@@ -150,14 +153,14 @@ export function HeroSection({ owner, social }) {
                             </p>
 
                             <h2 className="section-heading mt-3 max-w-3xl font-bold">
-                                {owner.name}, merancang aplikasi web full-stack dan sistem terstruktur.
+                                {owner.name}, merancang aplikasi web, antarmuka UI/UX, dan sistem terstruktur.
                             </h2>
 
                             <p
                                 className="mt-4 max-w-[62ch] text-base leading-relaxed sm:text-lg"
                                 style={{ color: 'var(--md-on-surface-variant)' }}
                             >
-                                Mahasiswa {owner.program} di {owner.university}. Berfokus pada pengembangan backend Laravel, antarmuka React, prototipe IoT ESP32, dan eksplorasi 3D di browser.
+                                Mahasiswa {owner.program} di {owner.university}. Berfokus pada pengembangan web Laravel, perancangan UI/UX, pengelolaan situs WordPress, serta prototipe IoT berbasis ESP32.
                             </p>
 
                             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Teknologi inti">
@@ -191,14 +194,17 @@ export function HeroSection({ owner, social }) {
                                 </a>
 
                                 <a
-                                    href="#contact"
-                                    className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-sm)] border px-6 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
+                                    href={whatsappHref}
+                                    target={isExternalWhatsapp ? '_blank' : undefined}
+                                    rel={isExternalWhatsapp ? 'noopener noreferrer' : undefined}
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-6 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
                                     style={{
                                         borderColor: 'var(--md-outline)',
                                         color: 'var(--md-on-surface)',
                                     }}
                                 >
-                                    Hubungi Saya
+                                    <WhatsAppIcon className="w-4 h-4" />
+                                    <span>Hubungi Saya</span>
                                 </a>
                             </div>
 

@@ -70,10 +70,23 @@ export function ProjectDetailModal({ project, onClose }) {
                 </div>
 
                 <div
-                    className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-md)] border"
-                    style={{ borderColor: 'var(--md-outline-variant)' }}
+                    className={`mt-6 ${project.image_url ? 'aspect-video' : 'aspect-[16/10]'} w-full overflow-hidden rounded-[var(--radius-md)] border`}
+                    style={{
+                        backgroundColor: 'var(--md-surface-container-low)',
+                        borderColor: 'var(--md-outline-variant)',
+                    }}
                 >
-                    <ProjectSchematic variant={project.thumbnail_variant} title={project.title} />
+                    {project.image_url ? (
+                        <img
+                            src={project.image_url}
+                            alt={project.title}
+                            width="1024"
+                            height="571"
+                            className="h-full w-full object-cover"
+                        />
+                    ) : (
+                        <ProjectSchematic variant={project.thumbnail_variant} title={project.title} />
+                    )}
                 </div>
 
                 <div className="mt-6 space-y-6">
@@ -142,6 +155,43 @@ export function ProjectDetailModal({ project, onClose }) {
                             ))}
                         </ul>
                     </div>
+
+                    {project.team_members?.length > 0 && (
+                        <div>
+                            <h4 className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
+                                Anggota Kelompok ({project.team_members.length} Orang)
+                            </h4>
+                            <ul className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                {project.team_members.map((member) => {
+                                    const isOwner = member.name === 'Surya Subekti';
+                                    return (
+                                        <li
+                                            key={`${member.nim ?? member.name}-${member.name}`}
+                                            className="rounded-[var(--radius-sm)] border px-3.5 py-2.5"
+                                            style={{
+                                                backgroundColor: 'var(--md-surface-container-low)',
+                                                borderColor: isOwner ? 'var(--md-primary)' : 'var(--md-outline-variant)',
+                                            }}
+                                        >
+                                            <p className="text-sm font-semibold leading-snug" style={{ color: 'var(--md-on-surface)' }}>
+                                                {member.name}
+                                            </p>
+                                            {member.nim && (
+                                                <p className="mt-0.5 font-mono text-xs" style={{ color: 'var(--md-primary)' }}>
+                                                    NIM {member.nim}
+                                                </p>
+                                            )}
+                                            {member.role && (
+                                                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--md-on-surface-variant)' }}>
+                                                    {member.role}
+                                                </p>
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    )}
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5" style={{ borderColor: 'var(--md-outline-variant)' }}>
                         <div className="flex flex-wrap gap-3">

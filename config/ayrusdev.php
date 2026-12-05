@@ -7,11 +7,11 @@ return [
     'owner' => [
         'name' => 'Surya Subekti',
         'initials' => 'SS',
-        'role' => 'Full-Stack Web Developer & Mahasiswa S1 Ilmu Komputer',
+        'role' => 'Web Developer & Mahasiswa S1 Ilmu Komputer',
         'university' => 'Universitas Putra Bangsa',
         'program' => 'S1 Ilmu Komputer',
-        'tagline' => 'Merancang aplikasi web full-stack, arsitektur sistem terstruktur, integrasi IoT, dan antarmuka 3D interaktif yang bersih dan terukur.',
-        'bio' => 'Mahasiswa S1 Ilmu Komputer di Universitas Putra Bangsa yang berfokus pada pengembangan aplikasi web berbasis Laravel dan React, perancangan basis data relasional, eksplorasi antarmuka 3D dengan Three.js, serta integrasi perangkat keras IoT berbasis ESP32.',
+        'tagline' => 'Merancang aplikasi web, antarmuka UI/UX, pengelolaan WordPress, sistem informasi terstruktur, dan prototipe IoT ESP32.',
+        'bio' => 'Mahasiswa S1 Ilmu Komputer di Universitas Putra Bangsa yang berfokus pada pengembangan aplikasi web berbasis Laravel, perancangan antarmuka UI/UX, pengelolaan situs WordPress, perancangan basis data relasional, serta integrasi perangkat keras IoT berbasis ESP32.',
         'avatar_url' => env('AYRUSDEV_AVATAR_URL', '/images/surya-profile.jpg'),
         'university_logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
         'location' => 'Indonesia',
@@ -19,7 +19,7 @@ return [
 
     'seo' => [
         'title' => 'AyrusDev | Surya Subekti : Portfolio',
-        'description' => 'Portofolio resmi Surya Subekti (AyrusDev), Mahasiswa S1 Ilmu Komputer Universitas Putra Bangsa. Menampilkan proyek full-stack web, sistem informasi, IoT ESP32, dan eksplorasi 3D.',
+        'description' => 'Portofolio resmi Surya Subekti (AyrusDev), Mahasiswa S1 Ilmu Komputer Universitas Putra Bangsa. Menampilkan proyek pengembangan web, desain UI/UX, WordPress, sistem informasi, dan IoT ESP32.',
     ],
 
     'social' => [
@@ -27,6 +27,12 @@ return [
             'label' => 'GitHub',
             'handle' => '@Ayrus27',
             'url' => 'https://github.com/Ayrus27',
+        ],
+        'whatsapp' => [
+            'label' => 'WhatsApp',
+            'handle' => 'Chat Langsung',
+            'url' => '/whatsapp',
+            'chat_url' => '/whatsapp',
         ],
         'instagram' => [
             'label' => 'Instagram',
@@ -48,6 +54,7 @@ return [
 
     'contact' => [
         'recipient_email' => env('AYRUSDEV_CONTACT_EMAIL', env('MAIL_FROM_ADDRESS', 'hello@ayrusdev.my.id')),
+        'whatsapp_number' => env('AYRUSDEV_WHATSAPP_NUMBER', '6281328337252'),
     ],
 
     'education' => [
@@ -75,6 +82,7 @@ return [
             'short_code' => 'FST UPB',
             'role' => 'Web Content & Pengelola Situs WordPress',
             'period' => 'Pengalaman Kampus',
+            'logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
             'summary' => 'Mengelola situs WordPress resmi FST Universitas Putra Bangsa, pembaruan konten digital akademik, serta keteraturan struktur informasi publik.',
         ],
         [
@@ -82,6 +90,7 @@ return [
             'short_code' => 'MAGANG',
             'role' => 'Proyek Magang Profesional',
             'period' => 'Pengalaman Proyek',
+            'logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
             'summary' => 'Membangun dan mendigitalisasi alur operasional melalui pengembangan sistem informasi serta kolaborasi teknis berbasis kebutuhan instansi.',
         ],
     ],

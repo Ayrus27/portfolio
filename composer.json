@@ -7,8 +7,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "kreait/laravel-firebase": "*",
         "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "paragonie/sodium_compat_ext_sodium": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
