@@ -2,9 +2,12 @@
 
 namespace App\Services;
 
+use App\Support\PortfolioSeedData;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Kreait\Firebase\Contract\Database;
+use Throwable;
 
 class FirebasePortfolioRepository
 {
@@ -27,12 +30,32 @@ class FirebasePortfolioRepository
     }
 
     /**
+     * Read a Firebase node with safe fallback and stderr logging on transport or credential failures.
+     *
+     * @param callable(): array<int|string, mixed> $fallback
+     * @return array<int|string, mixed>
+     */
+    protected function readNodeWithFallback(string $path, callable $fallback): array
+    {
+        try {
+            return $this->readNode($path);
+        } catch (Throwable $exception) {
+            Log::error("Gagal membaca node {$path} dari Firebase Realtime Database.", [
+                'exception' => $exception::class,
+                'message' => $exception->getMessage(),
+            ]);
+
+            return $fallback();
+        }
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     public function getProjects(): array
     {
         $items = array_values(array_filter(
-            $this->readNode('projects'),
+            $this->readNodeWithFallback('projects', static fn (): array => PortfolioSeedData::projects()),
             fn (mixed $item): bool => is_array($item) && isset($item['slug'], $item['title']),
         ));
 
@@ -76,7 +99,7 @@ class FirebasePortfolioRepository
     public function getCertificates(): array
     {
         $items = array_values(array_filter(
-            $this->readNode('certificates'),
+            $this->readNodeWithFallback('certificates', static fn (): array => PortfolioSeedData::certificates()),
             fn (mixed $item): bool => is_array($item) && isset($item['title']),
         ));
 
@@ -117,7 +140,7 @@ class FirebasePortfolioRepository
     public function getAchievements(): array
     {
         $items = array_values(array_filter(
-            $this->readNode('achievements'),
+            $this->readNodeWithFallback('achievements', static fn (): array => PortfolioSeedData::achievements()),
             fn (mixed $item): bool => is_array($item) && isset($item['title']),
         ));
 
@@ -152,7 +175,7 @@ class FirebasePortfolioRepository
     public function getVisibleComments(): array
     {
         $rawComments = array_values(array_filter(
-            $this->readNode('comments'),
+            $this->readNodeWithFallback('comments', static fn (): array => []),
             fn (mixed $item): bool => is_array($item) && ($item['is_visible'] ?? true) !== false,
         ));
 

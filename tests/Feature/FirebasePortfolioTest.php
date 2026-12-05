@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Support\FirebaseCredentialsResolver;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Uri;
 use Kreait\Firebase\Database;
@@ -116,5 +119,44 @@ class FirebasePortfolioTest extends TestCase
         $sentBody = json_decode((string) $history[0]['request']->getBody(), true, 512, JSON_THROW_ON_ERROR);
         $this->assertSame('proyek-uji-firebase', $sentBody['slug']);
         $this->assertSame(['Laravel', 'Firebase'], $sentBody['tech_stack']);
+    }
+
+    public function test_firebase_credentials_resolver_supports_base64_raw_json_and_missing_path(): void
+    {
+        $sampleJson = json_encode([
+            'type' => 'service_account',
+            'project_id' => 'portfolio-da88f',
+            'private_key' => "-----BEGIN PRIVATE KEY-----\nTESTKEY\n-----END PRIVATE KEY-----\n",
+            'client_email' => 'firebase-adminsdk@portfolio-da88f.iam.gserviceaccount.com',
+        ], JSON_THROW_ON_ERROR);
+
+        $fromBase64 = FirebaseCredentialsResolver::parseValue(base64_encode($sampleJson));
+        $this->assertIsArray($fromBase64);
+        $this->assertSame('portfolio-da88f', $fromBase64['project_id'] ?? null);
+        $this->assertStringContainsString("\nTESTKEY\n", $fromBase64['private_key'] ?? '');
+
+        $fromQuotedJson = FirebaseCredentialsResolver::parseValue("  '" . $sampleJson . "'  ");
+        $this->assertIsArray($fromQuotedJson);
+        $this->assertSame('service_account', $fromQuotedJson['type'] ?? null);
+
+        $missingPath = FirebaseCredentialsResolver::parseValue('storage/app/non-existent-credentials.json');
+        $this->assertNull($missingPath);
+    }
+
+    public function test_home_page_falls_back_gracefully_when_firebase_throws(): void
+    {
+        $history = [];
+        $request = new Request('GET', 'https://portfolio-da88f-default-rtdb.firebaseio.com/projects');
+        $this->bindMockedFirebaseDatabase([
+            new ConnectException('Simulated network failure', $request),
+            new ConnectException('Simulated network failure', $request),
+            new ConnectException('Simulated network failure', $request),
+            new ConnectException('Simulated network failure', $request),
+        ], $history);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('TK Tunas Mekar PGRI Kebumen');
     }
 }
