@@ -1,1 +1,15 @@
 /vendor
+/node_modules
+/.env
+/storage/app/firebase-credentials.json
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
+/node_modules
+/.env
+/storage/app/firebase-credentials.json
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
