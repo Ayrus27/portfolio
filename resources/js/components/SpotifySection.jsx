@@ -19,7 +19,7 @@ export function SpotifySection({ spotify }) {
                 >
                     <div className="min-w-0 lg:col-span-5">
                         <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                            03 / Daily Rotation di Spotify
+                            04 / Daily Rotation di Spotify
                         </p>
                         <h2 id="spotify-heading" className="section-heading mt-2 font-bold">
                             {spotify?.title || 'A little music. A lot of ideas.'}

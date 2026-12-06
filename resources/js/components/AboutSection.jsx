@@ -29,7 +29,7 @@ export function AboutSection({ owner, education, experience, stats, social }) {
                         className="min-w-0 lg:col-span-5"
                     >
                         <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                            02 / Tentang Saya
+                            03 / Tentang Saya
                         </p>
                         <h2 className="section-heading mt-2 font-bold">
                             Profil & Latar Belakang

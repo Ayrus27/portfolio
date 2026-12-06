@@ -5,7 +5,6 @@ import { ExternalLinkIcon, GithubIcon, WhatsAppIcon } from './Icons';
 
 const HeroCanvas3D = lazy(() => import('./HeroCanvas3D'));
 
-const CORE_STACK = ['Laravel', 'WordPress', 'Tailwind CSS', 'Figma', 'MySQL', 'ESP32'];
 const HERO_ROLES = [
     'Junior Web Developer',
     'UI/UX',
@@ -162,22 +161,6 @@ export function HeroSection({ owner, social }) {
                             >
                                 Mahasiswa aktif {owner.program} di {owner.university}. Saat ini saya mendalami pembuatan website dengan Laravel, desain antarmuka UI/UX, pengelolaan WordPress, serta eksperimen proyek IoT sederhana menggunakan ESP32.
                             </p>
-
-                            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Teknologi inti">
-                                {CORE_STACK.map((tech) => (
-                                    <li
-                                        key={tech}
-                                        className="rounded-[var(--radius-xs)] border px-3 py-1 font-mono text-xs"
-                                        style={{
-                                            backgroundColor: 'var(--md-surface-container-low)',
-                                            borderColor: 'var(--md-outline-variant)',
-                                            color: 'var(--md-on-surface-variant)',
-                                        }}
-                                    >
-                                        {tech}
-                                    </li>
-                                ))}
-                            </ul>
                         </div>
 
                         <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">

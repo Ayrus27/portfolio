@@ -143,7 +143,7 @@ export function ContactSection({ social, initialComments, onNotify }) {
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl">
                     <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                        05 / Kontak & Komunitas
+                        06 / Kontak & Komunitas
                     </p>
                     <h2 id="contact-heading" className="section-heading mt-2 font-bold">
                         Hubungi Saya atau Tinggalkan Komentar

@@ -46,6 +46,12 @@ return [
         ],
     ],
 
+    'github' => [
+        'username' => env('AYRUSDEV_GITHUB_USERNAME', 'Ayrus27'),
+        'token' => env('GITHUB_TOKEN'),
+        'cache_ttl' => (int) env('AYRUSDEV_GITHUB_CACHE_TTL', 1800),
+    ],
+
     'spotify' => [
         'title' => 'A little music. A lot of ideas.',
         'subtitle' => 'Playlist pengiring saat menulis kode dan merancang sistem.',

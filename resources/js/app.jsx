@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { GithubActivitySection } from './components/GithubActivitySection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioSection } from './components/PortfolioSection';
@@ -41,6 +42,7 @@ function PortfolioApp({ data }) {
 
             <main id="main-content" tabIndex={-1} className="flex-1">
                 <HeroSection owner={data.owner} social={data.social} />
+                <GithubActivitySection social={data.social} />
                 <AboutSection
                     owner={data.owner}
                     education={data.education || []}

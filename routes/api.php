@@ -3,11 +3,13 @@
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\CommentStreamController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\GithubController;
 use App\Http\Controllers\Api\PortfolioController;
 use App\Http\Controllers\PortfolioController as FirebasePortfolioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('api.portfolio.index');
+Route::get('/github', [GithubController::class, 'show'])->name('api.github.show');
 Route::get('/firebase/projects', [FirebasePortfolioController::class, 'index'])->name('api.firebase.projects.index');
 Route::post('/firebase/projects', [FirebasePortfolioController::class, 'store'])->name('api.firebase.projects.store');
 
