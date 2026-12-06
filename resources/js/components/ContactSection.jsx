@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react';
-import { GuestbookPanel } from './GuestbookPanel';
 import { ExternalLinkIcon, GithubIcon, MailIcon, WhatsAppIcon } from './Icons';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactSection({ social, initialComments, onNotify }) {
+export function ContactSection({ social, onNotify }) {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
@@ -143,18 +142,18 @@ export function ContactSection({ social, initialComments, onNotify }) {
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl">
                     <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                        06 / Kontak & Komunitas
+                        06 / Kontak
                     </p>
                     <h2 id="contact-heading" className="section-heading mt-2 font-bold">
-                        Hubungi Saya atau Tinggalkan Komentar
+                        Hubungi Saya
                     </h2>
                     <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--md-on-surface-variant)' }}>
                         Terbuka untuk peluang kerja, kolaborasi proyek aplikasi web, maupun diskusi teknis seputar sistem informasi dan IoT.
                     </p>
                 </div>
 
-                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                    <div className="min-w-0 space-y-6 lg:col-span-5">
+                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                    <div className="min-w-0 lg:col-span-7">
                         <div
                             className="rounded-[var(--radius-lg)] border p-6 sm:p-8"
                             style={{
@@ -338,9 +337,10 @@ export function ContactSection({ social, initialComments, onNotify }) {
                                 </a>
                             </div>
                         </div>
+                    </div>
 
-                        <div
-                            className="rounded-[var(--radius-lg)] border p-6"
+                    <div
+                        className="min-w-0 rounded-[var(--radius-lg)] border p-6 lg:col-span-5"
                             style={{
                                 backgroundColor: 'var(--md-surface-container-low)',
                                 borderColor: 'var(--md-outline-variant)',
@@ -392,11 +392,6 @@ export function ContactSection({ social, initialComments, onNotify }) {
                                 ))}
                             </ul>
                         </div>
-                    </div>
-
-                    <div className="min-w-0 lg:col-span-7">
-                        <GuestbookPanel initialComments={initialComments} onNotify={onNotify} />
-                    </div>
                 </div>
             </div>
         </section>

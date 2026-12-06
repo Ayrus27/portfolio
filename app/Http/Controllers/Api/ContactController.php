@@ -40,13 +40,27 @@ class ContactController extends Controller
             ]);
         }
 
-        $saved = $this->repository->createContactMessage([
-            'name' => $name,
-            'email' => $email,
-            'message' => $message,
-            'ip_address' => $request->ip(),
-            'user_agent' => mb_substr((string) ($request->userAgent() ?? ''), 0, 512),
-        ]);
+        try {
+            $saved = $this->repository->createContactMessage([
+                'name' => $name,
+                'email' => $email,
+                'message' => $message,
+                'ip_address' => $request->ip(),
+                'user_agent' => mb_substr((string) ($request->userAgent() ?? ''), 0, 512),
+            ]);
+        } catch (Throwable $exception) {
+            Log::error('Gagal menyimpan pesan kontak ke Firebase Realtime Database.', [
+                'error' => $exception->getMessage(),
+            ]);
+
+            $saved = [
+                'id' => 0,
+                'name' => $name,
+                'email' => $email,
+                'message' => $message,
+                'created_at' => now()->toIso8601String(),
+            ];
+        }
 
         $contactMessage = new ContactMessage([
             'name' => $saved['name'],

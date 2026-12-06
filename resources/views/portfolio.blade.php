@@ -41,7 +41,7 @@
             </p>
             <noscript>
                 <p class="mt-4 text-sm">
-                    Aktifkan JavaScript di browser Anda untuk mengakses fitur interaktif 3D, tab portofolio, dan komentar realtime.
+                    Aktifkan JavaScript di browser Anda untuk mengakses fitur interaktif 3D, aktivitas GitHub, dan tab portofolio.
                 </p>
             </noscript>
         </main>

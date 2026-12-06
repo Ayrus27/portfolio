@@ -59,7 +59,6 @@ function PortfolioApp({ data }) {
                 />
                 <ContactSection
                     social={data.social}
-                    initialComments={data.comments}
                     onNotify={setNotification}
                 />
             </main>
