@@ -55,29 +55,49 @@ class FirebaseCredentialsResolver
             return self::decodeServiceAccountJson($trimmed);
         }
 
-        $looksLikePath = str_contains($trimmed, '/')
-            || str_contains($trimmed, '\\')
-            || str_ends_with(strtolower($trimmed), '.json');
+        if (strlen($trimmed) <= 1024 && ! str_contains($trimmed, "\n") && ! str_contains($trimmed, "\r")) {
+            if (@is_file($trimmed)) {
+                return $trimmed;
+            }
 
-        if (! $looksLikePath) {
-            $decoded = base64_decode($trimmed, true);
-            if (is_string($decoded) && str_starts_with(trim($decoded), '{')) {
-                return self::decodeServiceAccountJson(trim($decoded));
+            if (function_exists('base_path')) {
+                $appPath = base_path($trimmed);
+                if (@is_file($appPath)) {
+                    return $appPath;
+                }
             }
         }
 
-        if (is_file($trimmed)) {
-            return $trimmed;
+        return self::decodeBase64ServiceAccount($trimmed);
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private static function decodeBase64ServiceAccount(string $value): ?array
+    {
+        $compact = preg_replace('/\s+/', '', $value);
+        if (! is_string($compact) || $compact === '') {
+            return null;
         }
 
-        if (function_exists('base_path')) {
-            $appPath = base_path($trimmed);
-            if (is_file($appPath)) {
-                return $appPath;
-            }
+        $normalized = strtr($compact, '-_', '+/');
+        $remainder = strlen($normalized) % 4;
+        if ($remainder > 0) {
+            $normalized .= str_repeat('=', 4 - $remainder);
         }
 
-        return null;
+        $decoded = base64_decode($normalized, true);
+        if (! is_string($decoded)) {
+            return null;
+        }
+
+        $trimmedJson = trim($decoded);
+        if (! str_starts_with($trimmedJson, '{')) {
+            return null;
+        }
+
+        return self::decodeServiceAccountJson($trimmedJson);
     }
 
     /**

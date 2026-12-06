@@ -126,14 +126,25 @@ class FirebasePortfolioTest extends TestCase
         $sampleJson = json_encode([
             'type' => 'service_account',
             'project_id' => 'portfolio-da88f',
+            'private_key_id' => '??????',
             'private_key' => "-----BEGIN PRIVATE KEY-----\nTESTKEY\n-----END PRIVATE KEY-----\n",
             'client_email' => 'firebase-adminsdk@portfolio-da88f.iam.gserviceaccount.com',
+            'auth_uri' => 'https://accounts.google.com/o/oauth2/auth',
         ], JSON_THROW_ON_ERROR);
 
-        $fromBase64 = FirebaseCredentialsResolver::parseValue(base64_encode($sampleJson));
+        $encodedWithSlash = base64_encode($sampleJson);
+        $this->assertStringContainsString('/', $encodedWithSlash);
+
+        $fromBase64 = FirebaseCredentialsResolver::parseValue($encodedWithSlash);
         $this->assertIsArray($fromBase64);
         $this->assertSame('portfolio-da88f', $fromBase64['project_id'] ?? null);
         $this->assertStringContainsString("\nTESTKEY\n", $fromBase64['private_key'] ?? '');
+
+        $wrappedBase64 = chunk_split($encodedWithSlash, 64, "\n");
+        $fromWrappedBase64 = FirebaseCredentialsResolver::parseValue($wrappedBase64);
+        $this->assertIsArray($fromWrappedBase64);
+        $this->assertSame('portfolio-da88f', $fromWrappedBase64['project_id'] ?? null);
+        $this->assertStringContainsString("\nTESTKEY\n", $fromWrappedBase64['private_key'] ?? '');
 
         $fromQuotedJson = FirebaseCredentialsResolver::parseValue("  '" . $sampleJson . "'  ");
         $this->assertIsArray($fromQuotedJson);

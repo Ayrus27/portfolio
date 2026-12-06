@@ -26,11 +26,13 @@ class CommentStreamController extends Controller
             session_write_close();
         }
 
-        return response()->stream(function () use ($afterId): void {
+        $isServerless = $this->isServerlessRuntime();
+
+        return response()->stream(function () use ($afterId, $isServerless): void {
             echo "retry: 3000\n\n";
 
             $cursorId = $afterId;
-            $attempts = app()->runningUnitTests() ? 1 : 2;
+            $attempts = (app()->runningUnitTests() || $isServerless) ? 1 : 2;
 
             for ($i = 0; $i < $attempts; $i++) {
                 if (connection_aborted() !== 0) {
@@ -76,14 +78,13 @@ class CommentStreamController extends Controller
         }, 200, [
             'Content-Type' => 'text/event-stream; charset=utf-8',
             'Cache-Control' => 'no-cache, no-store, must-revalidate',
-            'Connection' => 'keep-alive',
             'X-Accel-Buffering' => 'no',
         ]);
     }
 
     private function flushStream(): void
     {
-        if (app()->runningUnitTests()) {
+        if (app()->runningUnitTests() || $this->isServerlessRuntime()) {
             return;
         }
 
@@ -92,5 +93,13 @@ class CommentStreamController extends Controller
         }
 
         flush();
+    }
+
+    private function isServerlessRuntime(): bool
+    {
+        return isset($_ENV['VERCEL'])
+            || isset($_SERVER['VERCEL'])
+            || getenv('VERCEL') !== false
+            || getenv('LAMBDA_TASK_ROOT') !== false;
     }
 }

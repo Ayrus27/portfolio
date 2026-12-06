@@ -251,9 +251,11 @@ export function GuestbookPanel({ initialComments, onNotify }) {
                     <p className="mt-0.5 font-mono text-xs" style={{ color: 'var(--md-on-surface-variant)' }}>
                         {isReconnecting
                             ? 'Koneksi realtime komentar terputus. Mencoba menghubungkan ulang...'
-                            : connectionStatus === 'disconnected'
-                                ? 'Mode sinkronisasi manual (SSE tidak didukung browser)'
-                                : 'Kanal realtime komentar aktif'}
+                            : connectionStatus === 'polling'
+                                ? 'Sinkronisasi otomatis komentar aktif'
+                                : connectionStatus === 'disconnected'
+                                    ? 'Mode sinkronisasi manual'
+                                    : 'Kanal realtime komentar aktif'}
                     </p>
                 </div>
 

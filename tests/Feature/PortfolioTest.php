@@ -41,6 +41,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('<html lang="id"', false);
         $response->assertSee('AyrusDev | Surya Subekti : Portfolio');
         $response->assertSee('Surya Subekti');
+        $response->assertSee('Junior Web Developer');
         $response->assertSee('TK Tunas Mekar PGRI Kebumen');
         $response->assertSee('Rancang Bangun Sistem Keamanan Kotak Amal Berbasis IoT dengan Integrasi Sensor Ultrasonik dan GPS Tracking Menggunakan Metode Prototype');
         $response->assertSee('Capstone Projek Perancangan Aplikasi Mobile Sistem Kasir');
@@ -64,7 +65,7 @@ class PortfolioTest extends TestCase
             ->assertJsonPath('logo_url', '/images/ayrus-logo.png')
             ->assertJsonPath('logo_mark_url', '/images/ayrus-mark.png')
             ->assertJsonPath('owner.name', 'Surya Subekti')
-            ->assertJsonPath('owner.role', 'Web Developer & Mahasiswa S1 Ilmu Komputer')
+            ->assertJsonPath('owner.role', 'Junior Web Developer & Mahasiswa S1 Ilmu Komputer')
             ->assertJsonPath('owner.avatar_url', '/images/surya-profile.jpg')
             ->assertJsonPath('owner.university_logo_url', '/images/logo-upb.jpg')
             ->assertJsonPath('social.whatsapp.handle', 'Chat Langsung')
@@ -264,6 +265,7 @@ class PortfolioTest extends TestCase
 
         $response->assertOk();
         $this->assertStringContainsString('text/event-stream', (string) $response->headers->get('Content-Type'));
+        $this->assertFalse($response->headers->has('Connection'));
 
         $content = $response->streamedContent();
         $this->assertStringContainsString('event: comment', $content);

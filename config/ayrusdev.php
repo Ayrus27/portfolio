@@ -7,11 +7,11 @@ return [
     'owner' => [
         'name' => 'Surya Subekti',
         'initials' => 'SS',
-        'role' => 'Web Developer & Mahasiswa S1 Ilmu Komputer',
+        'role' => 'Junior Web Developer & Mahasiswa S1 Ilmu Komputer',
         'university' => 'Universitas Putra Bangsa',
         'program' => 'S1 Ilmu Komputer',
-        'tagline' => 'Merancang aplikasi web, antarmuka UI/UX, pengelolaan WordPress, sistem informasi terstruktur, dan prototipe IoT ESP32.',
-        'bio' => 'Mahasiswa S1 Ilmu Komputer di Universitas Putra Bangsa yang berfokus pada pengembangan aplikasi web berbasis Laravel, perancangan antarmuka UI/UX, pengelolaan situs WordPress, perancangan basis data relasional, serta integrasi perangkat keras IoT berbasis ESP32.',
+        'tagline' => 'Mahasiswa S1 Ilmu Komputer yang sedang mendalami pengembangan web Laravel, desain UI/UX, pengelolaan WordPress, dan proyek IoT ESP32.',
+        'bio' => 'Saya adalah mahasiswa aktif S1 Ilmu Komputer di Universitas Putra Bangsa yang sedang memulai perjalanan sebagai Junior Web Developer. Saat ini saya aktif belajar dan mempraktikkan pembuatan web menggunakan Laravel, desain antarmuka UI/UX, pengelolaan situs WordPress, pengelolaan database, serta mengerjakan proyek IoT berbasis ESP32 melalui tugas kuliah, proyek tim, dan pengalaman kampus.',
         'avatar_url' => env('AYRUSDEV_AVATAR_URL', '/images/surya-profile.jpg'),
         'university_logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
         'location' => 'Indonesia',
@@ -19,7 +19,7 @@ return [
 
     'seo' => [
         'title' => 'AyrusDev | Surya Subekti : Portfolio',
-        'description' => 'Portofolio resmi Surya Subekti (AyrusDev), Mahasiswa S1 Ilmu Komputer Universitas Putra Bangsa. Menampilkan proyek pengembangan web, desain UI/UX, WordPress, sistem informasi, dan IoT ESP32.',
+        'description' => 'Portofolio Surya Subekti (AyrusDev), Junior Web Developer dan Mahasiswa S1 Ilmu Komputer Universitas Putra Bangsa. Berisi kumpulan proyek kuliah, pengembangan web Laravel, desain UI/UX, WordPress, dan IoT ESP32.',
     ],
 
     'social' => [

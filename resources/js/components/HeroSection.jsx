@@ -7,10 +7,10 @@ const HeroCanvas3D = lazy(() => import('./HeroCanvas3D'));
 
 const CORE_STACK = ['Laravel', 'WordPress', 'Tailwind CSS', 'Figma', 'MySQL', 'ESP32'];
 const HERO_ROLES = [
-    'Web Developer',
+    'Junior Web Developer',
     'UI/UX',
     'WordPress',
-    'Laravel & IoT Builder',
+    'Laravel & IoT',
 ];
 
 function CanvasLoadingFallback() {
@@ -153,14 +153,14 @@ export function HeroSection({ owner, social }) {
                             </p>
 
                             <h2 className="section-heading mt-3 max-w-3xl font-bold">
-                                {owner.name}, merancang aplikasi web, antarmuka UI/UX, dan sistem terstruktur.
+                                {owner.name}, Junior Web Developer yang terus belajar membangun web, UI/UX, dan proyek IoT.
                             </h2>
 
                             <p
                                 className="mt-4 max-w-[62ch] text-base leading-relaxed sm:text-lg"
                                 style={{ color: 'var(--md-on-surface-variant)' }}
                             >
-                                Mahasiswa {owner.program} di {owner.university}. Berfokus pada pengembangan web Laravel, perancangan UI/UX, pengelolaan situs WordPress, serta prototipe IoT berbasis ESP32.
+                                Mahasiswa aktif {owner.program} di {owner.university}. Saat ini saya mendalami pembuatan website dengan Laravel, desain antarmuka UI/UX, pengelolaan WordPress, serta eksperimen proyek IoT sederhana menggunakan ESP32.
                             </p>
 
                             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Teknologi inti">
