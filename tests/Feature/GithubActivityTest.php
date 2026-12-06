@@ -245,4 +245,24 @@ class GithubActivityTest extends TestCase
 
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
     }
+
+    public function test_vercel_entrypoint_normalizes_script_name_to_preserve_api_prefix(): void
+    {
+        $entrypoint = file_get_contents(base_path('api/index.php'));
+        $this->assertIsString($entrypoint);
+        $this->assertStringContainsString("\$_SERVER['SCRIPT_NAME'] = '/index.php'", $entrypoint);
+        $this->assertStringContainsString("\$_SERVER['PHP_SELF'] = '/index.php'", $entrypoint);
+
+        foreach (['/api/github', '/api/comments', '/api/comments/stream'] as $uri) {
+            $request = \Illuminate\Http\Request::create($uri, 'GET', [], [], [], [
+                'SCRIPT_NAME' => '/index.php',
+                'PHP_SELF' => '/index.php',
+                'SCRIPT_FILENAME' => public_path('index.php'),
+                'REQUEST_URI' => $uri,
+            ]);
+
+            $this->assertSame('', $request->getBaseUrl());
+            $this->assertSame($uri, $request->getPathInfo());
+        }
+    }
 }

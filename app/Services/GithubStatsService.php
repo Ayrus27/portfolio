@@ -375,10 +375,14 @@ class GithubStatsService
         $hasContribDays = false;
 
         if ($contribOk) {
-            $parsed = $this->parseContributionsHtml($contribRes->body());
-            if ($parsed['has_days']) {
-                $contributionsData = $parsed['stats'];
-                $hasContribDays = true;
+            try {
+                $parsed = $this->parseContributionsHtml($contribRes->body());
+                if ($parsed['has_days']) {
+                    $contributionsData = $parsed['stats'];
+                    $hasContribDays = true;
+                }
+            } catch (Throwable $exception) {
+                Log::warning('Gagal mem-parsing HTML kontribusi GitHub.', ['message' => $exception->getMessage()]);
             }
         }
 
@@ -528,6 +532,10 @@ class GithubStatsService
      */
     public function parseContributionsHtml(string $html): array
     {
+        if (! class_exists(DOMDocument::class) || ! class_exists(DOMXPath::class)) {
+            return $this->parseContributionsWithRegex($html);
+        }
+
         $dom = new DOMDocument('1.0', 'UTF-8');
         $prevLibxml = libxml_use_internal_errors(true);
         $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
@@ -549,13 +557,8 @@ class GithubStatsService
             }
         }
 
-        if ($tooltips === [] && preg_match_all('/<tool-tip\b[^>]*\bfor=["\']([^"\']+)["\'][^>]*>(.*?)<\/tool-tip>/is', $html, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $match) {
-                $forId = trim($match[1]);
-                if ($forId !== '') {
-                    $tooltips[$forId] = trim(strip_tags(html_entity_decode($match[2], ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-                }
-            }
+        if ($tooltips === []) {
+            $tooltips = $this->extractTooltipTextsFromHtml($html);
         }
 
         $daysByDate = [];
@@ -604,6 +607,83 @@ class GithubStatsService
             'has_days' => $days !== [],
             'stats' => $this->buildContributionStats($days, $reportedTotal),
         ];
+    }
+
+    /**
+     * Pure-PHP fallback parser when ext-dom / ext-xml is unavailable in constrained PHP runtimes.
+     *
+     * @return array{has_days: bool, stats: array<string, mixed>}
+     */
+    private function parseContributionsWithRegex(string $html): array
+    {
+        $tooltips = $this->extractTooltipTextsFromHtml($html);
+        $daysByDate = [];
+
+        if (preg_match_all('/<td\b([^>]*)>/is', $html, $tdMatches)) {
+            foreach ($tdMatches[1] as $attrs) {
+                if (preg_match('/\bdata-date=["\'](\d{4}-\d{2}-\d{2})["\']/i', $attrs, $dateMatch) !== 1) {
+                    continue;
+                }
+
+                $date = $dateMatch[1];
+                $level = preg_match('/\bdata-level=["\'](\d+)["\']/i', $attrs, $levelMatch) === 1
+                    ? max(0, min(4, (int) $levelMatch[1]))
+                    : 0;
+                $id = preg_match('/\bid=["\']([^"\']+)["\']/i', $attrs, $idMatch) === 1
+                    ? trim($idMatch[1])
+                    : '';
+                $ariaLabel = preg_match('/\baria-label=["\']([^"\']+)["\']/i', $attrs, $ariaMatch) === 1
+                    ? html_entity_decode($ariaMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                    : '';
+
+                if ($id !== '' && isset($tooltips[$id])) {
+                    $count = $this->parseTooltipCount($tooltips[$id]);
+                } elseif (trim($ariaLabel) !== '') {
+                    $count = $this->parseTooltipCount($ariaLabel);
+                } else {
+                    $count = $level > 0 ? $level : 0;
+                }
+
+                $daysByDate[$date] = [
+                    'date' => $date,
+                    'count' => $count,
+                    'level' => $level,
+                ];
+            }
+        }
+
+        $reportedTotal = null;
+        if (preg_match('/id=["\']js-contribution-activity-description["\'][^>]*>(.*?)<\/h2>/is', $html, $headingMatch) === 1) {
+            $headingText = trim(strip_tags(html_entity_decode($headingMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if (preg_match('/(\d[\d,]*)\s+contributions?/i', $headingText, $match) === 1) {
+                $reportedTotal = (int) str_replace(',', '', $match[1]);
+            }
+        }
+
+        $days = array_values($daysByDate);
+
+        return [
+            'has_days' => $days !== [],
+            'stats' => $this->buildContributionStats($days, $reportedTotal),
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function extractTooltipTextsFromHtml(string $html): array
+    {
+        $tooltips = [];
+        if (preg_match_all('/<tool-tip\b[^>]*\bfor=["\']([^"\']+)["\'][^>]*>(.*?)<\/tool-tip>/is', $html, $matches, PREG_SET_ORDER)) {
+            foreach ($matches as $match) {
+                $forId = trim($match[1]);
+                if ($forId !== '') {
+                    $tooltips[$forId] = trim(strip_tags(html_entity_decode($match[2], ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                }
+            }
+        }
+
+        return $tooltips;
     }
 
     private function parseTooltipCount(string $text): int
