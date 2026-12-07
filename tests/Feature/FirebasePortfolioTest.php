@@ -11,6 +11,7 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Uri;
+use Kreait\Firebase\Contract\Database as DatabaseContract;
 use Kreait\Firebase\Database;
 use Kreait\Firebase\Database\ApiClient;
 use Kreait\Firebase\Database\UrlBuilder;
@@ -39,7 +40,9 @@ class FirebasePortfolioTest extends TestCase
             new DatabaseApiExceptionConverter(new ErrorResponseParser()),
         );
 
-        $this->app->instance('firebase.database', new Database(new Uri($databaseUrl), $apiClient));
+        $database = new Database(new Uri($databaseUrl), $apiClient);
+        $this->app->instance(DatabaseContract::class, $database);
+        $this->app->instance('firebase.database', $database);
     }
 
     public function test_firebase_projects_index_returns_projects_from_projects_node(): void

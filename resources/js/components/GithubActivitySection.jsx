@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGithubActivity } from '../hooks/useGithubActivity';
-import { ExternalLinkIcon, GithubIcon, RefreshIcon } from './Icons';
+import {
+    BookOpenIcon,
+    ExternalLinkIcon,
+    GithubIcon,
+    RefreshIcon,
+    StarIcon,
+    UserCheckIcon,
+    UsersIcon,
+} from './Icons';
 
 const SHORT_MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const WEEKDAY_LABELS = ['', 'Sen', '', 'Rab', '', 'Jum', ''];
@@ -112,7 +120,7 @@ function GithubSkeleton() {
                 {[0, 1, 2, 3].map((idx) => (
                     <div
                         key={idx}
-                        className="h-28 rounded-[var(--radius-md)] border p-5"
+                        className="h-36 rounded-[var(--radius-md)] border p-5"
                         style={{
                             backgroundColor: 'var(--md-surface-container-low)',
                             borderColor: 'var(--md-outline-variant)',
@@ -173,29 +181,28 @@ export function GithubActivitySection({ social }) {
     }, [data?.fetched_at]);
 
     const busiestDay = contributions.busiest_day;
-    const topLanguage = languages[0] || null;
     const updatedLabel = formatUpdatedTimestamp(data?.fetched_at);
 
     const metricCards = [
         {
-            label: 'Kontribusi (1 Tahun)',
-            value: Number(contributions.total || 0).toLocaleString('id-ID'),
-            hint: `${contributions.active_days || 0} hari aktif`,
-        },
-        {
-            label: 'Streak Terpanjang',
-            value: `${contributions.longest_streak || 0} hari`,
-            hint: `Streak saat ini: ${contributions.current_streak || 0} hari`,
-        },
-        {
-            label: 'Repositori Publik',
+            label: 'Repositories',
             value: Number(profile.public_repos || 0).toLocaleString('id-ID'),
-            hint: `${profile.total_stars || 0} bintang`,
+            Icon: BookOpenIcon,
         },
         {
-            label: 'Bahasa Teratas',
-            value: topLanguage ? topLanguage.name : '-',
-            hint: topLanguage ? `${topLanguage.percentage}% dari kode publik` : 'Belum terdeteksi',
+            label: 'Total Stars',
+            value: Number(profile.total_stars || 0).toLocaleString('id-ID'),
+            Icon: StarIcon,
+        },
+        {
+            label: 'Followers',
+            value: Number(profile.followers || 0).toLocaleString('id-ID'),
+            Icon: UsersIcon,
+        },
+        {
+            label: 'Following',
+            value: Number(profile.following || 0).toLocaleString('id-ID'),
+            Icon: UserCheckIcon,
         },
     ];
 
@@ -321,23 +328,31 @@ export function GithubActivitySection({ social }) {
                         )}
 
                         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                            {metricCards.map((card) => (
+                            {metricCards.map(({ label, value, Icon }) => (
                                 <div
-                                    key={card.label}
-                                    className="rounded-[var(--radius-md)] border p-5"
+                                    key={label}
+                                    className="group flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--md-outline-variant)] px-5 py-6 text-center transition-colors hover:border-[var(--md-on-surface)] sm:py-7"
                                     style={{
                                         backgroundColor: 'var(--md-surface-container-lowest)',
-                                        borderColor: 'var(--md-outline-variant)',
                                     }}
                                 >
-                                    <p className="font-mono text-[11px] uppercase tracking-wider" style={{ color: 'var(--md-on-surface-variant)' }}>
-                                        {card.label}
+                                    <span
+                                        className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-[var(--md-on-surface)] transition-colors group-hover:bg-[var(--md-on-surface)] group-hover:text-[var(--md-surface)]"
+                                        aria-hidden="true"
+                                    >
+                                        <Icon className="h-5 w-5" />
+                                    </span>
+                                    <p
+                                        className="font-display text-3xl font-medium tabular-nums sm:text-4xl"
+                                        style={{ color: 'var(--md-on-surface)' }}
+                                    >
+                                        {value}
                                     </p>
-                                    <p className="mt-2 font-display text-2xl font-bold sm:text-3xl truncate" style={{ color: 'var(--md-on-surface)' }}>
-                                        {card.value}
-                                    </p>
-                                    <p className="mt-1 text-xs" style={{ color: 'var(--md-on-surface-variant)' }}>
-                                        {card.hint}
+                                    <p
+                                        className="mt-1.5 text-sm font-semibold"
+                                        style={{ color: 'var(--md-on-surface-variant)' }}
+                                    >
+                                        {label}
                                     </p>
                                 </div>
                             ))}

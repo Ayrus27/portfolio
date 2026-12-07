@@ -144,3 +144,41 @@ export function WhatsAppIcon({ className }) {
         </SvgBase>
     );
 }
+
+export function BookOpenIcon({ className }) {
+    return (
+        <SvgBase className={className}>
+            <path d="M2 6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V6Z" />
+            <path d="M22 6a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V6Z" />
+        </SvgBase>
+    );
+}
+
+export function StarIcon({ className }) {
+    return (
+        <SvgBase className={className}>
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+        </SvgBase>
+    );
+}
+
+export function UsersIcon({ className }) {
+    return (
+        <SvgBase className={className}>
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </SvgBase>
+    );
+}
+
+export function UserCheckIcon({ className }) {
+    return (
+        <SvgBase className={className}>
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="m16 11 2 2 4-4" />
+        </SvgBase>
+    );
+}

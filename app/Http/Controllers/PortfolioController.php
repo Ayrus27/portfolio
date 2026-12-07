@@ -18,7 +18,7 @@ class PortfolioController extends Controller
     {
         try {
             /** @var Database $database */
-            $database = app('firebase.database');
+            $database = app(Database::class);
             $snapshot = $database->getReference('projects')->getSnapshot();
             $raw = $snapshot->exists() ? $snapshot->getValue() : [];
             $projects = is_array($raw) ? array_values($raw) : [];
@@ -77,7 +77,7 @@ class PortfolioController extends Controller
 
         try {
             /** @var Database $database */
-            $database = app('firebase.database');
+            $database = app(Database::class);
             $database->getReference('projects')->getChild($key)->set($payload);
 
             return response()->json([

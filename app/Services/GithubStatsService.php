@@ -11,6 +11,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Kreait\Firebase\Contract\Database;
 use Throwable;
 
 class GithubStatsService
@@ -152,6 +153,9 @@ class GithubStatsService
             url
             followers { totalCount }
             following { totalCount }
+            allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+              totalCount
+            }
             repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
               totalCount
               nodes {
@@ -310,7 +314,7 @@ class GithubStatsService
                 'name' => $user['name'] ?? null,
                 'avatar_url' => $user['avatarUrl'] ?? null,
                 'html_url' => (string) ($user['url'] ?? "https://github.com/{$username}"),
-                'public_repos' => (int) ($reposData['totalCount'] ?? count($repoNodes)),
+                'public_repos' => (int) ($user['allPublicRepos']['totalCount'] ?? $reposData['totalCount'] ?? count($repoNodes)),
                 'followers' => (int) ($user['followers']['totalCount'] ?? 0),
                 'following' => (int) ($user['following']['totalCount'] ?? 0),
                 'total_stars' => $totalStars,
@@ -846,7 +850,7 @@ class GithubStatsService
     private function readFirebaseCache(string $username): ?array
     {
         try {
-            $snapshot = app('firebase.database')
+            $snapshot = app(Database::class)
                 ->getReference("github_cache/{$username}")
                 ->getSnapshot();
 
@@ -868,7 +872,7 @@ class GithubStatsService
     private function writeFirebaseCache(string $username, array $payload): void
     {
         try {
-            app('firebase.database')
+            app(Database::class)
                 ->getReference("github_cache/{$username}")
                 ->set($payload);
         } catch (Throwable) {

@@ -13,7 +13,7 @@ class FirebasePortfolioRepository
 {
     protected function database(): Database
     {
-        return app('firebase.database');
+        return app(Database::class);
     }
 
     /**

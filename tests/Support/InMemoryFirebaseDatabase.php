@@ -9,6 +9,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Uri;
 use Illuminate\Contracts\Foundation\Application;
+use Kreait\Firebase\Contract\Database as DatabaseContract;
 use Kreait\Firebase\Database;
 use Kreait\Firebase\Database\ApiClient;
 use Kreait\Firebase\Database\UrlBuilder;
@@ -55,7 +56,9 @@ class InMemoryFirebaseDatabase
             new DatabaseApiExceptionConverter(new ErrorResponseParser()),
         );
 
-        $app->instance('firebase.database', new Database(new Uri($databaseUrl), $apiClient));
+        $database = new Database(new Uri($databaseUrl), $apiClient);
+        $app->instance(DatabaseContract::class, $database);
+        $app->instance('firebase.database', $database);
 
         return $instance;
     }
