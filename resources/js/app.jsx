@@ -9,7 +9,6 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { Snackbar } from './components/Snackbar';
-import { SpotifySection } from './components/SpotifySection';
 import { ThemeProvider } from './context/ThemeContext';
 
 function readInitialData() {
@@ -50,7 +49,6 @@ function PortfolioApp({ data }) {
                     stats={data.stats || { projects_count: 0, certificates_count: 0, achievements_count: 0 }}
                     social={data.social}
                 />
-                <SpotifySection spotify={data.spotify} />
                 <PortfolioSection
                     projects={data.projects || []}
                     certificates={data.certificates || []}

@@ -142,7 +142,7 @@ export function ContactSection({ social, onNotify }) {
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl">
                     <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                        06 / Kontak
+                        05 / Kontak
                     </p>
                     <h2 id="contact-heading" className="section-heading mt-2 font-bold">
                         Hubungi Saya

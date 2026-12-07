@@ -84,20 +84,12 @@ return [
 
     'experience' => [
         [
-            'organization' => 'Fakultas Sains & Teknologi, Universitas Putra Bangsa',
-            'short_code' => 'FST UPB',
-            'role' => 'Web Content & Pengelola Situs WordPress',
-            'period' => 'Pengalaman Kampus',
+            'organization' => 'Universitas Putra Bangsa, Fakultas Sains dan Teknologi, dan LP3M',
+            'short_code' => 'UPB',
+            'role' => 'Internship Universitas Putra Bangsa',
+            'period' => 'Pengalaman Magang',
             'logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
-            'summary' => 'Mengelola situs WordPress resmi FST Universitas Putra Bangsa, pembaruan konten digital akademik, serta keteraturan struktur informasi publik.',
-        ],
-        [
-            'organization' => 'Universitas Putra Bangsa',
-            'short_code' => 'MAGANG',
-            'role' => 'Proyek Magang Profesional',
-            'period' => 'Pengalaman Proyek',
-            'logo_url' => env('AYRUSDEV_UPB_LOGO_URL', '/images/logo-upb.jpg'),
-            'summary' => 'Membangun dan mendigitalisasi alur operasional melalui pengembangan sistem informasi serta kolaborasi teknis berbasis kebutuhan instansi.',
+            'summary' => 'Mengelola situs WordPress dan pembaruan konten digital akademik, membantu penataan informasi publik, serta mendukung pengembangan sistem informasi dan kebutuhan teknis selama program magang di lingkungan Universitas Putra Bangsa, Fakultas Sains dan Teknologi, dan LP3M.',
         ],
     ],
 

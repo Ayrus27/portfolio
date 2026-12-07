@@ -6,7 +6,7 @@ export function AboutSection({ owner, education, experience, stats, social }) {
     const isExternalWhatsapp = whatsappHref.startsWith('http') || whatsappHref.startsWith('/whatsapp');
     const statItems = [
         { label: 'Projects', sublabel: 'Karya yang dibuat', value: stats.projects_count },
-        { label: 'Certificates', sublabel: 'Skill tervalidasi', value: stats.certificates_count },
+        { label: 'Certificates', sublabel: 'Pelatihan & seminar', value: stats.certificates_count },
         { label: 'Awards', sublabel: 'Pencapaian diraih', value: stats.achievements_count },
     ];
 
@@ -14,10 +14,7 @@ export function AboutSection({ owner, education, experience, stats, social }) {
         <section
             id="about"
             className="border-b py-12 sm:py-16 lg:py-24"
-            style={{
-                backgroundColor: 'var(--md-surface-container-low)',
-                borderColor: 'var(--md-outline-variant)',
-            }}
+            style={{ borderColor: 'var(--md-outline-variant)' }}
         >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

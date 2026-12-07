@@ -53,7 +53,7 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                     <div>
                         <p className="font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--md-primary)' }}>
-                            05 / Portofolio
+                            04 / Portofolio
                         </p>
                         <h2 id="portfolio-heading" className="section-heading mt-2 font-bold">
                             Karya, Kredensial & Keahlian
