@@ -144,12 +144,16 @@ function paintFrontCard(ctx, owner, portraitImg, universityLogoImg) {
     ctx.font = '500 18px "IBM Plex Mono", monospace';
     ctx.fillText(universityUpper, metaRightX, 170);
 
-    // Hero DEVELOPER header.
+    // Hero JUNIOR WEB DEVELOPER header.
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#0E6B64';
+    ctx.font = '700 30px "IBM Plex Mono", monospace';
+    ctx.fillText('JUNIOR WEB', 84, 232);
+
     ctx.fillStyle = '#171A19';
-    ctx.font = '800 124px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('DEVELOPER', 82, 304);
+    ctx.font = '800 102px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('DEVELOPER', 82, 322);
 
     // Portrait frame.
     const photoX = 84;
@@ -235,21 +239,16 @@ function paintFrontCard(ctx, owner, portraitImg, universityLogoImg) {
 
     // Geometric barcode motif on bottom right.
     const barStartX = w - 310;
-    const barY = h - 186;
+    const barY = h - 172;
     const barWidths = [6, 12, 4, 8, 14, 4, 10, 6, 4, 12, 8, 4, 10, 6, 12, 4, 8];
     let cursorX = barStartX;
     ctx.fillStyle = '#5BD3C7';
     barWidths.forEach((bw, idx) => {
         if (idx % 2 === 0) {
-            ctx.fillRect(cursorX, barY, bw, 58);
+            ctx.fillRect(cursorX, barY, bw, 92);
         }
         cursorX += bw + 6;
     });
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#5BD3C7';
-    ctx.font = '500 22px "IBM Plex Mono", monospace';
-    ctx.fillText('AYRUSDEV.MY.ID', w - 84, h - 80);
     ctx.restore();
 }
 
@@ -283,7 +282,7 @@ function paintBackCard(ctx, owner, brandLogoImg) {
         ctx.font = '500 22px "IBM Plex Mono", monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillText('ENGINEERING CREDENTIAL', 96, 300);
+        ctx.fillText('JUNIOR WEB DEVELOPER', 96, 300);
     } else {
         // Fallback monogram mark before logo finishes loading.
         ctx.fillStyle = '#0E6B64';
@@ -304,7 +303,7 @@ function paintBackCard(ctx, owner, brandLogoImg) {
 
         ctx.fillStyle = '#5BD3C7';
         ctx.font = '500 26px "IBM Plex Mono", monospace';
-        ctx.fillText('ENGINEERING CREDENTIAL', 236, 256);
+        ctx.fillText('JUNIOR WEB DEVELOPER', 236, 256);
     }
 
     ctx.strokeStyle = '#2E3735';
@@ -433,9 +432,14 @@ function StaticIdCardFallback({ owner }) {
                                 />
                             </span>
                         </div>
-                        <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#171A19]">
-                            DEVELOPER
-                        </p>
+                        <div className="mt-2">
+                            <p className="font-mono text-[11px] font-semibold tracking-wider text-[#0E6B64]">
+                                JUNIOR WEB
+                            </p>
+                            <p className="font-display text-2xl leading-none font-bold tracking-tight text-[#171A19]">
+                                DEVELOPER
+                            </p>
+                        </div>
                         <div className="relative mt-2 aspect-[4/4.4] overflow-hidden rounded-[var(--radius-sm)] border" style={{ borderColor: '#C9C5BA' }}>
                             <img
                                 src={owner?.avatar_url || '/images/surya-profile.jpg'}
@@ -1124,7 +1128,7 @@ export default function HeroCanvas3D({ theme, owner }) {
                 style={{ touchAction: 'pan-y' }}
                 className="h-[390px] w-full sm:h-[450px] lg:h-[490px]"
                 role="img"
-                aria-label={`Kartu identitas pengembang 3D interaktif milik ${owner?.name || 'Surya Subekti'} yang tergantung pada tali lanyard dan dapat ditarik atau diklik`}
+                aria-label={`Kartu identitas Junior Web Developer 3D interaktif milik ${owner?.name || 'Surya Subekti'} yang tergantung pada tali lanyard dan dapat ditarik atau diklik`}
             />
         </div>
     );

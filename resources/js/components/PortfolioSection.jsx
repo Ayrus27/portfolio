@@ -203,6 +203,23 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                                 Lihat Detail
                                             </button>
 
+                                            {featuredProject.live_url && (
+                                                <a
+                                                    href={featuredProject.live_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    aria-label={`Live Demo ${featuredProject.title}`}
+                                                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-4 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] active:scale-[0.98]"
+                                                    style={{
+                                                        borderColor: 'var(--md-primary)',
+                                                        color: 'var(--md-primary)',
+                                                    }}
+                                                >
+                                                    <span>Live Demo</span>
+                                                    <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                                </a>
+                                            )}
+
                                             {featuredProject.repo_url && (
                                                 <a
                                                     href={featuredProject.repo_url}
@@ -289,7 +306,7 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                                     </ul>
                                                 </div>
 
-                                                <div className="mt-6 flex items-center gap-2.5 border-t pt-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
+                                                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t pt-4" style={{ borderColor: 'var(--md-outline-variant)' }}>
                                                     <button
                                                         type="button"
                                                         onClick={() => setSelectedProject(project)}
@@ -301,6 +318,34 @@ export function PortfolioSection({ projects, certificates, achievements, techSta
                                                     >
                                                         Lihat Detail
                                                     </button>
+
+                                                    {project.live_url && (
+                                                        <a
+                                                            href={project.live_url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            aria-label={`Live Demo ${project.title}`}
+                                                            className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 text-sm font-semibold active:scale-[0.98] ${
+                                                                project.repo_url
+                                                                    ? 'border transition-colors hover:bg-[var(--md-surface-container)]'
+                                                                    : 'transition-opacity hover:opacity-90'
+                                                            }`}
+                                                            style={
+                                                                project.repo_url
+                                                                    ? {
+                                                                          borderColor: 'var(--md-primary)',
+                                                                          color: 'var(--md-primary)',
+                                                                      }
+                                                                    : {
+                                                                          backgroundColor: 'var(--md-primary)',
+                                                                          color: 'var(--md-on-primary)',
+                                                                      }
+                                                            }
+                                                        >
+                                                            <span>Live Demo</span>
+                                                            <ExternalLinkIcon className="w-3.5 h-3.5" />
+                                                        </a>
+                                                    )}
 
                                                     {project.repo_url && (
                                                         <a

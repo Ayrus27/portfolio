@@ -45,6 +45,8 @@ class PortfolioTest extends TestCase
         $response->assertSee('TK Tunas Mekar PGRI Kebumen');
         $response->assertSee('Rancang Bangun Sistem Keamanan Kotak Amal Berbasis IoT dengan Integrasi Sensor Ultrasonik dan GPS Tracking Menggunakan Metode Prototype');
         $response->assertSee('Capstone Projek Perancangan Aplikasi Mobile Sistem Kasir');
+        $response->assertSee('Konversi Nilai Siswa Terintegrasi Excel (NilaiSiswa)');
+        $response->assertSee('Ayrus Catering : Website Marketplace Pemesanan Catering Berbasis WordPress');
         $response->assertDontSee('Prototipe Keamanan IoT berbasis ESP32');
         $response->assertDontSee('Sistem Sarpras UPB');
         $response->assertDontSee('Full-Stack Web Developer');
@@ -81,10 +83,10 @@ class PortfolioTest extends TestCase
             ->assertJsonPath('experience.0.role', 'Internship Universitas Putra Bangsa')
             ->assertJsonPath('experience.0.organization', 'Universitas Putra Bangsa, Fakultas Sains dan Teknologi, dan LP3M')
             ->assertJsonPath('experience.0.logo_url', '/images/logo-upb.jpg')
-            ->assertJsonPath('stats.projects_count', 4)
+            ->assertJsonPath('stats.projects_count', 6)
             ->assertJsonPath('stats.certificates_count', 4)
             ->assertJsonPath('stats.achievements_count', 1)
-            ->assertJsonCount(4, 'projects')
+            ->assertJsonCount(6, 'projects')
             ->assertJsonPath('projects.2.title', 'Rancang Bangun Sistem Keamanan Kotak Amal Berbasis IoT dengan Integrasi Sensor Ultrasonik dan GPS Tracking Menggunakan Metode Prototype')
             ->assertJsonPath('projects.2.repo_url', 'https://github.com/Ayrus27/CAPSTONE_PROJECT_2026_KELOMPOK1')
             ->assertJsonPath('projects.2.image_url', '/images/projects/kotak-amal-iot-esp32.jpg')
@@ -103,6 +105,18 @@ class PortfolioTest extends TestCase
             ->assertJsonPath('projects.3.team_members.4.name', 'Surya Subekti')
             ->assertJsonPath('projects.3.team_members.4.nim', '230202822')
             ->assertJsonPath('projects.3.team_members.4.role', 'Database')
+            ->assertJsonPath('projects.4.slug', 'kalkulator-nilai-siswa')
+            ->assertJsonPath('projects.4.title', 'Sistem Pencatatan & Konversi Nilai Siswa Terintegrasi Excel (NilaiSiswa)')
+            ->assertJsonPath('projects.4.category', 'Web Application')
+            ->assertJsonPath('projects.4.live_url', 'https://kalkulator-nilai-lac.vercel.app')
+            ->assertJsonPath('projects.4.repo_url', 'https://github.com/Ayrus27/kalkulator-nilai')
+            ->assertJsonPath('projects.4.year', '2026')
+            ->assertJsonPath('projects.5.slug', 'ayrus-catering-wordpress')
+            ->assertJsonPath('projects.5.title', 'Ayrus Catering : Website Marketplace Pemesanan Catering Berbasis WordPress')
+            ->assertJsonPath('projects.5.category', 'WordPress & E-Commerce')
+            ->assertJsonPath('projects.5.live_url', 'https://ayruscatering.blog/')
+            ->assertJsonPath('projects.5.repo_url', null)
+            ->assertJsonPath('projects.5.year', '2026')
             ->assertJsonCount(4, 'certificates')
             ->assertJsonCount(1, 'achievements')
             ->assertJsonPath('achievements.0.image_url', '/certificates/juara-favorit-capstone-upb-2025.png')
